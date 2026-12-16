@@ -1,12 +1,13 @@
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import http from "node:http";
-import { MockEmbeddingModelV4, MockLanguageModelV4 } from "ai/test";
+import type { MockLanguageModelV4 } from "ai/test";
 import { sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Client } from "pg";
 import Stripe from "stripe";
 import { db } from "@/db/client";
 import { member, organization, subscriptions, user } from "@/db/schema";
+import { fakeDraftModel, fakeEmbeddingModel } from "@/server/ai/fake";
 import { setModelsForTests } from "@/server/ai/models";
 import type { OrgContext } from "@/server/context";
 
@@ -29,41 +30,10 @@ export async function truncateAll() {
     events, audit_log, sent_emails, invitation, member, session, account, verification, organization, "user" cascade`);
 }
 
-// Deterministic embeddings: hashed bag of words, so passages sharing words with the query rank first.
-function hashEmbed(text: string): number[] {
-  const v = new Array(1024).fill(0);
-  for (const w of text.toLowerCase().match(/[a-z0-9-]{3,}/g) ?? []) {
-    const h = createHash("md5").update(w).digest();
-    v[h.readUInt16LE(0) % 1024] += 1;
-  }
-  const n = Math.hypot(...v) || 1;
-  return v.map((x) => x / n);
-}
-
 // The drafter quotes the first passage it was given, the way a careful model would.
 export function useMockModels(over?: (passageText: string) => object) {
-  const draft = new MockLanguageModelV4({
-    doGenerate: async (opts) => {
-      const prompt = JSON.stringify(opts.prompt);
-      const first = /\[1\] [^\\]*\\n([^\\]+)/.exec(prompt)?.[1] ?? "";
-      const quote = first.split(" ").slice(0, 6).join(" ");
-      const body = over?.(first) ?? { status: "answered", answer: `Yes. ${first}`.slice(0, 300), confidence: 0.9, citations: [{ source: 1, quote }] };
-      return {
-        content: [{ type: "text", text: JSON.stringify(body) }],
-        finishReason: { unified: "stop", raw: "stop" },
-        usage: {
-          inputTokens: { total: 400, noCache: 400, cacheRead: 0, cacheWrite: 0 },
-          outputTokens: { total: 60, text: 60, reasoning: 0 },
-        },
-        warnings: [],
-      };
-    },
-  });
-  const embedding = new MockEmbeddingModelV4({
-    maxEmbeddingsPerCall: 64,
-    doEmbed: async ({ values }) => ({ embeddings: values.map(hashEmbed), warnings: [] }),
-  });
-  setModelsForTests({ draft: { id: "mock", model: draft, providerOptions: {}, usdPerMTok: { input: 0, output: 0 } }, embedding });
+  const draft = fakeDraftModel(over) as MockLanguageModelV4;
+  setModelsForTests({ draft: { id: "mock", model: draft, providerOptions: {}, usdPerMTok: { input: 0, output: 0 } }, embedding: fakeEmbeddingModel() });
   return draft;
 }
 

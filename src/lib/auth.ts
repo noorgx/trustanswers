@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
 import { APIError } from "better-auth/api";
-import { and, count, eq, gt } from "drizzle-orm";
+import { and, asc, count, eq, gt } from "drizzle-orm";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { admin, magicLink, organization } from "better-auth/plugins";
@@ -21,6 +21,21 @@ export const auth = betterAuth({
   rateLimit: { enabled: true, window: 60, max: 100 },
   databaseHooks: {
     user: { create: { after: async (u) => track("signed_up", { userId: u.id }) } },
+    // A new session starts in the user's first organization, so the first page after sign-in
+    // already has an org context (pages and layouts render in parallel; neither may set it).
+    session: {
+      create: {
+        before: async (session) => {
+          const [m] = await db
+            .select({ orgId: schema.member.organizationId })
+            .from(schema.member)
+            .where(eq(schema.member.userId, session.userId))
+            .orderBy(asc(schema.member.createdAt))
+            .limit(1);
+          return { data: { ...session, activeOrganizationId: m?.orgId ?? null } };
+        },
+      },
+    },
   },
   plugins: [
     magicLink({

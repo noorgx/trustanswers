@@ -4,6 +4,7 @@ import { anthropic } from "@ai-sdk/anthropic";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import type { EmbeddingModel, LanguageModel } from "ai";
 import { env } from "../env";
+import { fakeDraftModel, fakeEmbeddingModel } from "./fake";
 
 // supportsStructuredOutputs sends the JSON schema as response_format, so Ollama constrains decoding to it.
 const ollama = createOpenAICompatible({ name: "ollama", baseURL: env.OLLAMA_BASE_URL, includeUsage: true, supportsStructuredOutputs: true });
@@ -26,6 +27,7 @@ export function setModelsForTests(o: { draft?: DraftModel; embedding?: Embedding
 
 export function draftModel(): DraftModel {
   if (overrides.draft) return overrides.draft;
+  if (env.AI_PROVIDER === "fake") return { id: "fake-drafter", model: fakeDraftModel(), providerOptions: {}, usdPerMTok: { input: 0, output: 0 } };
   if (env.AI_PROVIDER === "anthropic") {
     const id = env.AI_MODEL ?? "claude-opus-5-5";
     return { id, model: anthropic(id), providerOptions: {}, usdPerMTok: { input: 4, output: 20 } };
@@ -36,6 +38,7 @@ export function draftModel(): DraftModel {
 
 export function embeddingModel(): EmbeddingModel {
   if (overrides.embedding) return overrides.embedding;
+  if (env.AI_PROVIDER === "fake") return fakeEmbeddingModel();
   return embeddings.embeddingModel(env.EMBEDDING_MODEL);
 }
 

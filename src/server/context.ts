@@ -1,6 +1,6 @@
 // Who is asking, in which organization, with which role. Every server action and route
 // handler starts here: the proxy only redirects, it does not authorize.
-import { and, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { db } from "@/db/client";
 import { member, organization } from "@/db/schema";
@@ -38,19 +38,24 @@ export async function requireUser() {
 
 export async function orgContext(): Promise<OrgContext | null> {
   const session = await getSession();
-  const orgId = session?.session.activeOrganizationId;
-  if (!session || !orgId) return null;
-  const [row] = await db
-    .select({ role: member.role, name: organization.name, slug: organization.slug })
+  if (!session) return null;
+  // The active org is set when the session is created. A session from before the user joined
+  // any org has none: fall back to the first membership, read only (no writes during render).
+  const active = session.session.activeOrganizationId;
+  const rows = await db
+    .select({ orgId: member.organizationId, role: member.role, name: organization.name, slug: organization.slug })
     .from(member)
     .innerJoin(organization, eq(organization.id, member.organizationId))
-    .where(and(eq(member.organizationId, orgId), eq(member.userId, session.user.id)));
+    .where(active ? and(eq(member.organizationId, active), eq(member.userId, session.user.id)) : eq(member.userId, session.user.id))
+    .orderBy(asc(member.createdAt))
+    .limit(1);
+  const row = rows[0];
   if (!row) return null;
   return {
     userId: session.user.id,
     userEmail: session.user.email,
     userName: session.user.name,
-    orgId,
+    orgId: row.orgId,
     orgName: row.name,
     orgSlug: row.slug,
     roles: row.role.split(",").map((r) => r.trim()) as Role[],
