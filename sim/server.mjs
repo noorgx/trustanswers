@@ -20,7 +20,8 @@ const shape = (name, obj) => merge(structuredClone(templates[name]), obj);
 
 const PORT = Number(process.env.PORT ?? 12112);
 const PUBLIC_URL = process.env.PUBLIC_URL ?? `http://localhost:${PORT}`;
-const WEBHOOK_URL = process.env.WEBHOOK_URL ?? 'http://localhost:3000/api/stripe/webhook';
+const DEFAULT_WEBHOOK_URL = process.env.WEBHOOK_URL ?? 'http://localhost:3000/api/stripe/webhook';
+let WEBHOOK_URL = DEFAULT_WEBHOOK_URL;
 const WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET ?? 'whsec_local_only';
 const API_VERSION = '2026-12-16.endive';
 const DAY = 86400;
@@ -364,7 +365,9 @@ app.get('/_sim/state', async () => ({
   stats: db.stats, customers: db.customers.size, subscriptions: [...db.subscriptions.values()].map(subscriptionObj),
   invoices: db.invoices, usage: Object.fromEntries(db.usage), meter_events: db.meterEvents.size, events: db.events.map((e) => e.type),
 }));
-app.post('/_sim/reset', async () => { reset(); return { ok: true }; });
+app.post('/_sim/reset', async () => { reset(); WEBHOOK_URL = DEFAULT_WEBHOOK_URL; return { ok: true }; });
+// Tests point deliveries at their own receiver; reset restores the default.
+app.post('/_sim/config', async (req) => { if (req.body?.webhookUrl) WEBHOOK_URL = req.body.webhookUrl; return { webhookUrl: WEBHOOK_URL }; });
 app.post('/_sim/faults', async (req) => { Object.assign(db.faults, req.body ?? {}); return db.faults; });
 // A billing period ends: invoice seats plus metered answers, reset usage, roll the period.
 app.post('/_sim/advance-period', async (req) => {
