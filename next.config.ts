@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { "/onboarding": ["./corpus/**/*"], "/app/knowledge": ["./corpus/**/*"] },
   serverExternalPackages: ["pg-boss"],
   agentRules: false,
+  devIndicators: false,
   experimental: { agentUpgrade: false },
 };
 

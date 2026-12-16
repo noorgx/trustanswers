@@ -110,7 +110,7 @@ export default async function Billing({ searchParams }: PageProps<"/app/billing"
                   <TableRow key={inv.id}>
                     <TableCell>{date.format(new Date(inv.created * 1000))}</TableCell>
                     <TableCell className="text-muted-foreground">{inv.billing_reason === "subscription_create" ? "First payment" : "Renewal"}</TableCell>
-                    <TableCell><StatusBadge status={inv.status === "paid" ? "approved" : "failed"} /></TableCell>
+                    <TableCell><StatusBadge status={inv.status === "paid" ? "paid" : inv.status === "open" ? "open" : "failed"} /></TableCell>
                     <TableCell className="text-right tabular-nums">{usd(inv.amount_due)}</TableCell>
                   </TableRow>
                 ))}

@@ -22,7 +22,7 @@ const features = [
 const faqs = [
   { q: "Which documents work best?", a: "Policies written as statements of fact: what you do, how often, with which tools. The sample pack in onboarding shows the shape." },
   { q: "What happens when a question is not covered?", a: "The draft says so and goes to the review queue with zero confidence. It never invents an answer." },
-  { q: "Is our data used to train models?", a: "No. Drafting runs per request; nothing is kept by the model provider for training." },
+  { q: "Is our data used to train models?", a: "No. Documents are used only to draft your answers, never to train models. Locally, drafting runs on a self-hosted model." },
   { q: "How are seats counted?", a: "One seat per member of the organization. Adding or removing someone updates the subscription, prorated by Stripe." },
 ];
 

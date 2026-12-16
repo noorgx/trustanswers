@@ -11,6 +11,8 @@ const tone: Record<string, string> = {
   approved: "border-emerald-300 bg-emerald-50 text-emerald-700",
   ready: "border-emerald-300 bg-emerald-50 text-emerald-700",
   active: "border-emerald-300 bg-emerald-50 text-emerald-700",
+  paid: "border-emerald-300 bg-emerald-50 text-emerald-700",
+  open: "border-amber-300 bg-amber-50 text-amber-800",
   failed: "border-red-300 bg-red-50 text-red-700",
   past_due: "border-red-300 bg-red-50 text-red-700",
   canceled: "border-zinc-300 text-zinc-600",
