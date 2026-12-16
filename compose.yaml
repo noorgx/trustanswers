@@ -1,0 +1,71 @@
+name: trustanswers
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app_local_only
+      POSTGRES_DB: trustanswers
+    ports: ["54460:5432"]
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d trustanswers"]
+      interval: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["8026:8025", "1026:1025"]
+
+  stripe-sim:
+    build: { context: ., dockerfile: sim/Dockerfile }
+    environment:
+      PUBLIC_URL: http://localhost:12112
+      WEBHOOK_URL: ${STRIPE_WEBHOOK_URL:-http://host.docker.internal:3000/api/stripe/webhook}
+      STRIPE_WEBHOOK_SECRET: whsec_local_only
+    ports: ["12112:12112"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [llm]
+    ports: ["11436:11434"]
+    volumes: [ollama:/root/.ollama]
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+  app:
+    build: .
+    profiles: [app]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://app:app_local_only@db:5432/trustanswers
+      STRIPE_API_BASE: http://stripe-sim:12112
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      OLLAMA_BASE_URL: http://ollama:11434/v1
+    ports: ["3000:3000"]
+    depends_on: { db: { condition: service_healthy } }
+
+  worker:
+    build: .
+    profiles: [app]
+    command: ["node", "dist/worker.mjs"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://app:app_local_only@db:5432/trustanswers
+      STRIPE_API_BASE: http://stripe-sim:12112
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      OLLAMA_BASE_URL: http://ollama:11434/v1
+    depends_on: { db: { condition: service_healthy } }
+
+volumes:
+  db:
+  # Reuses the model store other local projects already pulled into (no second copy).
+  ollama:
+    name: ${OLLAMA_VOLUME:-trustanswers_ollama}
+    external: false

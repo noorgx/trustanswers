@@ -9,18 +9,42 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.121",
+    "@ai-sdk/openai-compatible": "^3.0.106",
+    "@ai-sdk/react": "^4.0.203",
+    "@react-email/components": "^1.0.12",
+    "@react-email/render": "^2.3.2",
+    "ai": "^7.1.7",
+    "better-auth": "^1.7.30",
+    "drizzle-orm": "^0.45.4",
     "next": "16.5.2",
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.42.1",
+    "posthog-js": "^1.462.0",
+    "posthog-node": "^6.10.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "resend": "^6.45.0",
+    "stripe": "^23.3.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
+    "fastify": "^5.12.10",
+    "qs": "^6.17.2",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }
