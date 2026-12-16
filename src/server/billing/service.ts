@@ -3,7 +3,7 @@
 import { and, count, eq, gte, isNull, sql } from "drizzle-orm";
 import type Stripe from "stripe";
 import { db } from "@/db/client";
-import { member, organization, stripeEvents, subscriptions, usageLedger } from "@/db/schema";
+import { member, organization, stripeEvents, subscriptions, usageLedger, user } from "@/db/schema";
 import { env } from "../env";
 import { conflict, quotaExceeded } from "../errors";
 import {
@@ -229,4 +229,34 @@ export async function reportOverage(limit = 100): Promise<number> {
     }
     return rows.length;
   });
+}
+
+// Side effects that run after the event's transaction commits: emails and analytics.
+// They run only for the first delivery ("applied"), so a redelivered event does not email twice.
+export async function afterStripeEvent(event: Stripe.Event) {
+  if (event.type === "invoice.payment_failed") {
+    const customer = (event.data.object as Stripe.Invoice).customer as string;
+    const [sub] = await db.select().from(subscriptions).where(eq(subscriptions.stripeCustomerId, customer));
+    if (!sub) return;
+    const { sendEmail } = await import("@/lib/email/send");
+    const owners = await db
+      .select({ email: user.email, org: organization.name })
+      .from(member)
+      .innerJoin(user, eq(user.id, member.userId))
+      .innerJoin(organization, eq(organization.id, member.organizationId))
+      .where(and(eq(member.organizationId, sub.orgId), eq(member.role, "owner")));
+    for (const o of owners) {
+      await sendEmail({
+        to: o.email,
+        template: "payment-failed",
+        data: { url: `${env.APP_URL}/app/billing`, organization: o.org },
+        idempotencyKey: `payment-failed:${event.id}:${o.email}`,
+      });
+    }
+  }
+  if (event.type === "customer.subscription.created" || event.type === "customer.subscription.deleted") {
+    const s = event.data.object as Stripe.Subscription;
+    const { track } = await import("../analytics");
+    await track(event.type.endsWith("created") ? "subscription_started" : "subscription_canceled", { orgId: s.metadata.org_id ?? null });
+  }
 }

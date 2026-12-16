@@ -24,13 +24,24 @@ describe("checkDraft", () => {
     const c = checkDraft({ ...base, citations: [{ source: 1, quote: "encrypted with AES-512" }] }, passages);
     expect(c.needsReview).toBe(true);
     expect(c.confidence).toBeLessThanOrEqual(0.3);
-    expect(c.problems).toContain("quote not found in passage 1");
+    expect(c.problems).toContain('quote not found in any passage: "encrypted with AES-512"');
   });
 
-  it("rejects a citation to a passage that was not provided", () => {
+  it("rejects a quote that is in no provided passage, whatever number it cites", () => {
     const c = checkDraft({ ...base, citations: [{ source: 7, quote: "anything" }] }, passages);
-    expect(c.problems).toContain("cited passage 7 that was not provided");
+    expect(c.problems).toContain('quote not found in any passage: "anything"');
     expect(c.needsReview).toBe(true);
+  });
+
+  it("ignores sentence-end punctuation the model added to a quote", () => {
+    const c = checkDraft({ ...base, citations: [{ source: 1, quote: "Customer data at rest is encrypted with AES-256 using AWS KMS keys," }] }, passages);
+    expect(c.problems).toEqual([]);
+  });
+
+  it("re-attributes a verbatim quote cited with the wrong passage number", () => {
+    const c = checkDraft({ ...base, citations: [{ source: 1, quote: "required for all workforce accounts" }] }, passages);
+    expect(c.problems).toEqual([]);
+    expect(c.citations[0]).toMatchObject({ chunkId: "c2", documentTitle: "Access Control" });
   });
 
   it("sends low-confidence answers to review even when cited", () => {
