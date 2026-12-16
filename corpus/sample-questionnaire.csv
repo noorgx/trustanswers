@@ -1,0 +1,21 @@
+section,question
+Compliance,Do you have a current SOC 2 Type II report? Which period does it cover?
+Compliance,Are you ISO 27001 certified?
+Access control,Is multi-factor authentication required for all employees?
+Access control,How often are user access rights reviewed?
+Access control,How quickly is access removed when an employee leaves?
+Access control,Do you support SAML single sign-on for customer users?
+Encryption,Is customer data encrypted at rest? Which algorithm?
+Encryption,What TLS versions do you support for data in transit?
+Data,In which regions is customer data hosted?
+Data,Is our data used to train AI models?
+Incident response,How soon will you notify us of a security breach affecting our data?
+Continuity,What are your RPO and RTO?
+Continuity,When was your last disaster recovery test?
+SDLC,Are code changes peer reviewed before deployment?
+Vulnerabilities,What are your patching timelines for critical and high vulnerabilities?
+Vulnerabilities,When was your last third-party penetration test?
+Privacy,Will you sign a HIPAA business associate agreement?
+Retention,What happens to our data when the contract ends?
+People,How often do employees receive security awareness training?
+Compliance,Are you FedRAMP authorized?

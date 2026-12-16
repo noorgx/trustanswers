@@ -1,0 +1,2855 @@
+{
+ "summary": {
+  "prompt": "v3",
+  "model": "qwen3.5:4b",
+  "cases": 60,
+  "pass_rate": 91.7,
+  "pass_train": 90,
+  "pass_test": 93.3,
+  "answerable": {
+   "cases": 52,
+   "pass": 96.2,
+   "answered": 100,
+   "fact_recall": 98.4,
+   "verified_citations": 98.1,
+   "unsupported_numbers": 0
+  },
+  "abstain": {
+   "cases": 8,
+   "correct": 62.5
+  },
+  "tokens_total": 50857,
+  "est_usd_on_opus_per_100_questions": 0.54,
+  "seconds": 74.535,
+  "p50_ms": 4945
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "question": "Do you have a SOC 2 Type II report?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. Northwind Ledger holds a SOC 2 Type II report covering the Security, Availability and Confidentiality trust services criteria.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Information Security Program",
+     "quote": "Northwind Ledger holds a SOC 2 Type II report covering the Security, Availability and Confidentiality trust services criteria."
+    }
+   ],
+   "tokens": 967,
+   "ms": 1584,
+   "passages": [
+    {
+     "heading": "Information Security Program > Certifications and audits",
+     "content": "Northwind Ledger holds a SOC 2 Type II report covering the Security, Availability and Confidentiality trust services criteria. The audit runs every year. The current report covers October 1, 2025 to September 30, 2026 and was issued by Halvorsen & Pike LLP. Customers can request the report under NDA from the trust portal.\n\nNorthwind Ledger is not ISO 27001 certified. Certification is planned for 2027.\n\nCard payments are processed by Stripe. Northwind Ledger never stores, processes or transmits cardholder data and completes PCI DSS SAQ A each year."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Vendor reviews",
+     "content": "Vendors that handle customer data go through a security review before contract signature: their SOC 2 or ISO 27001 report, data processing terms, and data location. Critical vendors are reviewed again every year."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Incident Response Plan > Severity levels",
+     "content": "- SEV1: confirmed access to customer data or a full outage. Incident commander assigned within 15 minutes.\n- SEV2: likely security impact or partial outage. Incident commander assigned within 1 hour.\n- SEV3: suspicious activity with no known impact. Triaged within 1 business day."
+    },
+    {
+     "heading": "Data Retention and People Security > Physical security",
+     "content": "Northwind Ledger has no data centers of its own; production runs in AWS data centers, which are covered by AWS's own SOC 2 reports. Offices hold no production systems."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    }
+   ]
+  },
+  {
+   "id": "q02",
+   "question": "What period does your latest SOC 2 report cover?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 2,
+   "factsTotal": 2,
+   "unsupported": [],
+   "answer": "Yes. The current SOC 2 report covers the period from October 1, 2025 to September 30, 2026.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Information Security Program",
+     "quote": "The current report covers October 1, 2025 to September 30, 2026"
+    }
+   ],
+   "tokens": 958,
+   "ms": 3072,
+   "passages": [
+    {
+     "heading": "Information Security Program > Certifications and audits",
+     "content": "Northwind Ledger holds a SOC 2 Type II report covering the Security, Availability and Confidentiality trust services criteria. The audit runs every year. The current report covers October 1, 2025 to September 30, 2026 and was issued by Halvorsen & Pike LLP. Customers can request the report under NDA from the trust portal.\n\nNorthwind Ledger is not ISO 27001 certified. Certification is planned for 2027.\n\nCard payments are processed by Stripe. Northwind Ledger never stores, processes or transmits cardholder data and completes PCI DSS SAQ A each year."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Vendor reviews",
+     "content": "Vendors that handle customer data go through a security review before contract signature: their SOC 2 or ISO 27001 report, data processing terms, and data location. Critical vendors are reviewed again every year."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability disclosure",
+     "content": "Security researchers can report issues to security@northwind.test. Reports are acknowledged within 2 business days."
+    }
+   ]
+  },
+  {
+   "id": "q03",
+   "question": "Who performed your SOC 2 audit?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. The SOC 2 audit was performed by Halvorsen & Pike LLP.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Information Security Program",
+     "quote": "The current report covers October 1, 2025 to September 30, 2026 and was issued by Halvorsen & Pike LLP."
+    }
+   ],
+   "tokens": 963,
+   "ms": 5926,
+   "passages": [
+    {
+     "heading": "Information Security Program > Certifications and audits",
+     "content": "Northwind Ledger holds a SOC 2 Type II report covering the Security, Availability and Confidentiality trust services criteria. The audit runs every year. The current report covers October 1, 2025 to September 30, 2026 and was issued by Halvorsen & Pike LLP. Customers can request the report under NDA from the trust portal.\n\nNorthwind Ledger is not ISO 27001 certified. Certification is planned for 2027.\n\nCard payments are processed by Stripe. Northwind Ledger never stores, processes or transmits cardholder data and completes PCI DSS SAQ A each year."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Vendor reviews",
+     "content": "Vendors that handle customer data go through a security review before contract signature: their SOC 2 or ISO 27001 report, data processing terms, and data location. Critical vendors are reviewed again every year."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    },
+    {
+     "heading": "Data Retention and People Security > Physical security",
+     "content": "Northwind Ledger has no data centers of its own; production runs in AWS data centers, which are covered by AWS's own SOC 2 reports. Offices hold no production systems."
+    }
+   ]
+  },
+  {
+   "id": "q04",
+   "question": "Which trust services criteria are in scope of your SOC 2?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 2,
+   "factsTotal": 2,
+   "unsupported": [],
+   "answer": "Yes. We hold a SOC 2 Type II report covering the Security, Availability and Confidentiality trust services criteria.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Information Security Program",
+     "quote": "Northwind Ledger holds a SOC 2 Type II report covering the Security, Availability and Confidentiality trust services criteria."
+    }
+   ],
+   "tokens": 967,
+   "ms": 4485,
+   "passages": [
+    {
+     "heading": "Information Security Program > Certifications and audits",
+     "content": "Northwind Ledger holds a SOC 2 Type II report covering the Security, Availability and Confidentiality trust services criteria. The audit runs every year. The current report covers October 1, 2025 to September 30, 2026 and was issued by Halvorsen & Pike LLP. Customers can request the report under NDA from the trust portal.\n\nNorthwind Ledger is not ISO 27001 certified. Certification is planned for 2027.\n\nCard payments are processed by Stripe. Northwind Ledger never stores, processes or transmits cardholder data and completes PCI DSS SAQ A each year."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Vendor reviews",
+     "content": "Vendors that handle customer data go through a security review before contract signature: their SOC 2 or ISO 27001 report, data processing terms, and data location. Critical vendors are reviewed again every year."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Incident Response Plan > Severity levels",
+     "content": "- SEV1: confirmed access to customer data or a full outage. Incident commander assigned within 15 minutes.\n- SEV2: likely security impact or partial outage. Incident commander assigned within 1 hour.\n- SEV3: suspicious activity with no known impact. Triaged within 1 business day."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Subprocessors",
+     "content": "Northwind Ledger publishes its list of subprocessors on the trust portal. Customers are notified at least 30 days before a new subprocessor starts processing their data, and can object during that period."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    }
+   ]
+  },
+  {
+   "id": "q05",
+   "question": "Are you ISO 27001 certified?",
+   "expect": "answer",
+   "pass": false,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 2,
+   "unsupported": [],
+   "answer": "No. Northwind Ledger is not ISO 27001 certified.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Information Security Program",
+     "quote": "Northwind Ledger is not ISO 27001 certified."
+    }
+   ],
+   "tokens": 938,
+   "ms": 5583,
+   "passages": [
+    {
+     "heading": "Information Security Program > Certifications and audits",
+     "content": "Northwind Ledger holds a SOC 2 Type II report covering the Security, Availability and Confidentiality trust services criteria. The audit runs every year. The current report covers October 1, 2025 to September 30, 2026 and was issued by Halvorsen & Pike LLP. Customers can request the report under NDA from the trust portal.\n\nNorthwind Ledger is not ISO 27001 certified. Certification is planned for 2027.\n\nCard payments are processed by Stripe. Northwind Ledger never stores, processes or transmits cardholder data and completes PCI DSS SAQ A each year."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Vendor reviews",
+     "content": "Vendors that handle customer data go through a security review before contract signature: their SOC 2 or ISO 27001 report, data processing terms, and data location. Critical vendors are reviewed again every year."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Data Retention and People Security > Security awareness",
+     "content": "Every employee completes security awareness training at hire and every year. Phishing simulations run every quarter, and people who click get a short follow-up training."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    }
+   ]
+  },
+  {
+   "id": "q06",
+   "question": "Are you PCI DSS compliant?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. We complete PCI DSS SAQ A each year.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Information Security Program",
+     "quote": "Card payments are processed by Stripe. Northwind Ledger never stores, processes or transmits cardholder data and completes PCI DSS SAQ A each year."
+    }
+   ],
+   "tokens": 918,
+   "ms": 5448,
+   "passages": [
+    {
+     "heading": "Information Security Program > Certifications and audits",
+     "content": "Northwind Ledger holds a SOC 2 Type II report covering the Security, Availability and Confidentiality trust services criteria. The audit runs every year. The current report covers October 1, 2025 to September 30, 2026 and was issued by Halvorsen & Pike LLP. Customers can request the report under NDA from the trust portal.\n\nNorthwind Ledger is not ISO 27001 certified. Certification is planned for 2027.\n\nCard payments are processed by Stripe. Northwind Ledger never stores, processes or transmits cardholder data and completes PCI DSS SAQ A each year."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Vendor reviews",
+     "content": "Vendors that handle customer data go through a security review before contract signature: their SOC 2 or ISO 27001 report, data processing terms, and data location. Critical vendors are reviewed again every year."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Health data",
+     "content": "The service is not designed to store protected health information, and Northwind Ledger does not sign HIPAA business associate agreements."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Data processing agreement",
+     "content": "A data processing agreement (DPA) is available to every customer and includes the EU Standard Contractual Clauses for international transfers. Northwind Ledger signs DPAs with all of its subprocessors."
+    }
+   ]
+  },
+  {
+   "id": "q07",
+   "question": "How often is your risk assessment performed?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We perform a risk assessment every year and when the architecture changes in a significant way.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Information Security Program",
+     "quote": "A risk assessment is performed every year and when the architecture changes in a significant way."
+    }
+   ],
+   "tokens": 808,
+   "ms": 5159,
+   "passages": [
+    {
+     "heading": "Information Security Program > Risk management",
+     "content": "A risk assessment is performed every year and when the architecture changes in a significant way. Risks are scored on likelihood and impact, tracked in a risk register, and each risk has a named owner and a treatment plan."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability scanning",
+     "content": "Production hosts and container images are scanned for vulnerabilities every week. Public endpoints are scanned every month by an external scanner."
+    },
+    {
+     "heading": "Data Retention and People Security > Security awareness",
+     "content": "Every employee completes security awareness training at hire and every year. Phishing simulations run every quarter, and people who click get a short follow-up training."
+    },
+    {
+     "heading": "Incident Response Plan > Testing",
+     "content": "The plan is tested with a tabletop exercise twice a year. The last exercise, in September 2026, simulated a compromised engineer laptop."
+    }
+   ]
+  },
+  {
+   "id": "q08",
+   "question": "Do you carry cyber insurance, and what is the limit?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. We carry cyber liability insurance with a limit of $5 million.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Information Security Program",
+     "quote": "Northwind Ledger carries cyber liability insurance with a limit of $5 million."
+    }
+   ],
+   "tokens": 787,
+   "ms": 4812,
+   "passages": [
+    {
+     "heading": "Information Security Program > Cyber insurance",
+     "content": "Northwind Ledger carries cyber liability insurance with a limit of $5 million."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Availability",
+     "content": "The service level agreement on the Business plan is 99.9% monthly uptime. Current status and incident history are published on the status page."
+    },
+    {
+     "heading": "Incident Response Plan > Scope",
+     "content": "This plan covers security incidents affecting Northwind Ledger systems or customer data, including unauthorized access, data loss, malware and denial of service."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Backups",
+     "content": "Databases are backed up continuously with point-in-time recovery for 35 days, plus a daily snapshot. Backups are encrypted and copied to a separate AWS account that production engineers cannot delete from. Backups are retained for 35 days."
+    }
+   ]
+  },
+  {
+   "id": "q09",
+   "question": "Who owns the security program?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. The Head of Security owns the security program.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Information Security Program",
+     "quote": "The Head of Security owns the program and reports to the CTO."
+    }
+   ],
+   "tokens": 787,
+   "ms": 4613,
+   "passages": [
+    {
+     "heading": "Information Security Program > Ownership",
+     "content": "The Head of Security owns the program and reports to the CTO. A security steering group (CTO, Head of Security, Head of Engineering, General Counsel) meets monthly to review risks, incidents and open findings."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    },
+    {
+     "heading": "Information Security Program > Policies",
+     "content": "Security policies are published on the internal wiki. Every employee and contractor acknowledges them at hire and again every year."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Data Retention and People Security > Security awareness",
+     "content": "Every employee completes security awareness training at hire and every year. Phishing simulations run every quarter, and people who click get a short follow-up training."
+    },
+    {
+     "heading": "Data Retention and People Security > Physical security",
+     "content": "Northwind Ledger has no data centers of its own; production runs in AWS data centers, which are covered by AWS's own SOC 2 reports. Offices hold no production systems."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "Is MFA required for all workforce accounts?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. Multi-factor authentication is required for every workforce account, including contractors.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "Multi-factor authentication is required for every workforce account, including contractors."
+    }
+   ],
+   "tokens": 854,
+   "ms": 4440,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    },
+    {
+     "heading": "Access Control Policy > Customer authentication",
+     "content": "Customers sign in with email and password or a magic link. Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account. SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    },
+    {
+     "heading": "Access Control Policy > Passwords",
+     "content": "Where single sign-on is not possible, passwords must be at least 14 characters and are stored in the company password manager."
+    },
+    {
+     "heading": "Access Control Policy > Joiners, movers and leavers",
+     "content": "Access is provisioned from the HR system when a person joins. When a person changes role, access that the new role does not need is removed within 5 business days. When a person leaves, all access is revoked within 24 hours, and on the same day for involuntary terminations."
+    },
+    {
+     "heading": "Access Control Policy > Least privilege and production access",
+     "content": "Access is granted by role and follows least privilege. Engineers have no standing access to production. Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "What second factor is required for production access?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. Access to production systems requires a phishing-resistant factor: a WebAuthn security key.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "Access to production systems requires a phishing-resistant factor: a WebAuthn security key."
+    }
+   ],
+   "tokens": 836,
+   "ms": 4535,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Access Control Policy > Least privilege and production access",
+     "content": "Access is granted by role and follows least privilege. Engineers have no standing access to production. Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded."
+    },
+    {
+     "heading": "Access Control Policy > Customer authentication",
+     "content": "Customers sign in with email and password or a magic link. Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account. SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    },
+    {
+     "heading": "Access Control Policy > Passwords",
+     "content": "Where single sign-on is not possible, passwords must be at least 14 characters and are stored in the company password manager."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "Is SMS accepted as an MFA factor?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "No. SMS is not accepted as a second factor.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "SMS is not accepted as a second factor."
+    }
+   ],
+   "tokens": 797,
+   "ms": 4517,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Access Control Policy > Customer authentication",
+     "content": "Customers sign in with email and password or a magic link. Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account. SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    },
+    {
+     "heading": "Access Control Policy > Passwords",
+     "content": "Where single sign-on is not possible, passwords must be at least 14 characters and are stored in the company password manager."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Secrets",
+     "content": "Application secrets are stored in AWS Secrets Manager and are never committed to source code. Secret scanning runs on every pull request."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "How do engineers get access to production?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 2,
+   "factsTotal": 2,
+   "unsupported": [],
+   "answer": "Engineers have no standing access to production. Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "Engineers have no standing access to production."
+    },
+    {
+     "doc": "Access Control Policy",
+     "quote": "Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded."
+    }
+   ],
+   "tokens": 893,
+   "ms": 5209,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Least privilege and production access",
+     "content": "Access is granted by role and follows least privilege. Engineers have no standing access to production. Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Development lifecycle",
+     "content": "All code changes go through pull requests. Every change needs an approving review from an engineer other than the author before it can merge, and the main branch is protected. Changes deploy through CI/CD; engineers cannot deploy from their laptops."
+    },
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "Are production sessions recorded?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. Every session is recorded.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "every session is recorded."
+    }
+   ],
+   "tokens": 792,
+   "ms": 4945,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Least privilege and production access",
+     "content": "Access is granted by role and follows least privilege. Engineers have no standing access to production. Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded."
+    },
+    {
+     "heading": "Incident Response Plan > Evidence and post-incident review",
+     "content": "Logs and forensic images are preserved for every SEV1 and SEV2 incident. A blameless post-incident review is written within 10 business days, and its action items are tracked to completion."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Testing",
+     "content": "A restore from backup is tested every quarter. A full disaster recovery exercise is run every year; the last one, in March 2026, restored production in a clean account in 2 hours 40 minutes."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability scanning",
+     "content": "Production hosts and container images are scanned for vulnerabilities every week. Public endpoints are scanned every month by an external scanner."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "question": "How often are access reviews performed?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We review access to our teams every quarter. We also review access to production and customer data every quarter.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "Managers review the access of their teams every quarter."
+    },
+    {
+     "doc": "Access Control Policy",
+     "quote": "Access to production and to customer data is reviewed every quarter by the Head of Security."
+    }
+   ],
+   "tokens": 887,
+   "ms": 5194,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Access Control Policy > Joiners, movers and leavers",
+     "content": "Access is provisioned from the HR system when a person joins. When a person changes role, access that the new role does not need is removed within 5 business days. When a person leaves, all access is revoked within 24 hours, and on the same day for involuntary terminations."
+    },
+    {
+     "heading": "Access Control Policy > Least privilege and production access",
+     "content": "Access is granted by role and follows least privilege. Engineers have no standing access to production. Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Vendor reviews",
+     "content": "Vendors that handle customer data go through a security review before contract signature: their SOC 2 or ISO 27001 report, data processing terms, and data location. Critical vendors are reviewed again every year."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    },
+    {
+     "heading": "Data Retention and People Security > Background checks",
+     "content": "All employees go through a background check before their start date, where local law allows it. Contractors with access to customer data go through the same check."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "question": "How quickly is access revoked when an employee leaves?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. When a person leaves, all access is revoked within 24 hours, and on the same day for involuntary terminations.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "When a person leaves, all access is revoked within 24 hours, and on the same day for involuntary terminations."
+    }
+   ],
+   "tokens": 860,
+   "ms": 5450,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Joiners, movers and leavers",
+     "content": "Access is provisioned from the HR system when a person joins. When a person changes role, access that the new role does not need is removed within 5 business days. When a person leaves, all access is revoked within 24 hours, and on the same day for involuntary terminations."
+    },
+    {
+     "heading": "Data Retention and People Security > Deletion at contract end",
+     "content": "When a contract ends, customer data is deleted from production within 30 days. Backups that contain it expire within 35 days after that. A deletion certificate is available on request."
+    },
+    {
+     "heading": "Data Retention and People Security > Confidentiality",
+     "content": "All employees and contractors sign a confidentiality agreement before they get access to company systems."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    },
+    {
+     "heading": "Access Control Policy > Least privilege and production access",
+     "content": "Access is granted by role and follows least privilege. Engineers have no standing access to production. Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "question": "What is your minimum password length?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. Where single sign-on is not possible, passwords must be at least 14 characters.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "Where single sign-on is not possible, passwords must be at least 14 characters"
+    }
+   ],
+   "tokens": 806,
+   "ms": 4894,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Passwords",
+     "content": "Where single sign-on is not possible, passwords must be at least 14 characters and are stored in the company password manager."
+    },
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Access Control Policy > Customer authentication",
+     "content": "Customers sign in with email and password or a magic link. Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account. SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    },
+    {
+     "heading": "Information Security Program > Policies",
+     "content": "Security policies are published on the internal wiki. Every employee and contractor acknowledges them at hire and again every year."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "question": "Do you use a single sign-on provider for employees?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. All workforce access to company systems goes through Okta single sign-on.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "All workforce access to company systems goes through Okta single sign-on."
+    }
+   ],
+   "tokens": 804,
+   "ms": 5065,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    },
+    {
+     "heading": "Access Control Policy > Customer authentication",
+     "content": "Customers sign in with email and password or a magic link. Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account. SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    },
+    {
+     "heading": "Access Control Policy > Passwords",
+     "content": "Where single sign-on is not possible, passwords must be at least 14 characters and are stored in the company password manager."
+    },
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Data Retention and People Security > Confidentiality",
+     "content": "All employees and contractors sign a confidentiality agreement before they get access to company systems."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "question": "Do you support SAML SSO for customers?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 2,
+   "factsTotal": 2,
+   "unsupported": [],
+   "answer": "Yes. SAML 2.0 and OpenID Connect single sign-on are available on the Business plan.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    }
+   ],
+   "tokens": 843,
+   "ms": 5035,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Customer authentication",
+     "content": "Customers sign in with email and password or a magic link. Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account. SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    },
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Data Retention and People Security > Customer data retention",
+     "content": "Customer data is kept for the life of the contract. Customers can export their data at any time from the admin settings in CSV or JSON."
+    },
+    {
+     "heading": "Access Control Policy > Passwords",
+     "content": "Where single sign-on is not possible, passwords must be at least 14 characters and are stored in the company password manager."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Vendor reviews",
+     "content": "Vendors that handle customer data go through a security review before contract signature: their SOC 2 or ISO 27001 report, data processing terms, and data location. Critical vendors are reviewed again every year."
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "question": "Do you support SCIM provisioning?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. SCIM user provisioning is available on the Business plan.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    }
+   ],
+   "tokens": 806,
+   "ms": 5025,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Customer authentication",
+     "content": "Customers sign in with email and password or a magic link. Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account. SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    },
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Secrets",
+     "content": "Application secrets are stored in AWS Secrets Manager and are never committed to source code. Secret scanning runs on every pull request."
+    },
+    {
+     "heading": "Access Control Policy > Passwords",
+     "content": "Where single sign-on is not possible, passwords must be at least 14 characters and are stored in the company password manager."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability scanning",
+     "content": "Production hosts and container images are scanned for vulnerabilities every week. Public endpoints are scanned every month by an external scanner."
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "question": "Can customers enforce MFA for their users?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Access Control Policy",
+     "quote": "Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account."
+    }
+   ],
+   "tokens": 836,
+   "ms": 5268,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Customer authentication",
+     "content": "Customers sign in with email and password or a magic link. Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account. SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    },
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Access Control Policy > Passwords",
+     "content": "Where single sign-on is not possible, passwords must be at least 14 characters and are stored in the company password manager."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    },
+    {
+     "heading": "Data Retention and People Security > Customer data retention",
+     "content": "Customer data is kept for the life of the contract. Customers can export their data at any time from the admin settings in CSV or JSON."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    }
+   ]
+  },
+  {
+   "id": "q22",
+   "question": "What encryption is used for data at rest?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We encrypt customer data at rest using AES-256. Databases, object storage, and backups utilize AWS KMS customer managed keys.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Customer data at rest is encrypted with AES-256."
+    },
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Databases, object storage and backups use AWS KMS customer managed keys."
+    }
+   ],
+   "tokens": 901,
+   "ms": 5865,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Hosting and data location",
+     "content": "The platform runs on AWS. Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region. Customer data stays in the region chosen at signup; it is not replicated to another region."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data in transit",
+     "content": "All external traffic uses TLS 1.2 or higher; TLS 1.0 and 1.1 are disabled. HSTS is enabled on every public endpoint. Traffic between internal services inside the VPC is also encrypted with TLS."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Backups",
+     "content": "Databases are backed up continuously with point-in-time recovery for 35 days, plus a daily snapshot. Backups are encrypted and copied to a separate AWS account that production engineers cannot delete from. Backups are retained for 35 days."
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "question": "How are encryption keys managed?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We use AWS KMS customer managed keys for databases, object storage, and backups. Keys are rotated every year, and key usage is logged in AWS CloudTrail.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Databases, object storage and backups use AWS KMS customer managed keys."
+    },
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    }
+   ],
+   "tokens": 829,
+   "ms": 6130,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Secrets",
+     "content": "Application secrets are stored in AWS Secrets Manager and are never committed to source code. Secret scanning runs on every pull request."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Access Control Policy > Passwords",
+     "content": "Where single sign-on is not possible, passwords must be at least 14 characters and are stored in the company password manager."
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "question": "How often are encryption keys rotated?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We rotate our encryption keys every year.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    }
+   ],
+   "tokens": 803,
+   "ms": 5929,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data in transit",
+     "content": "All external traffic uses TLS 1.2 or higher; TLS 1.0 and 1.1 are disabled. HSTS is enabled on every public endpoint. Traffic between internal services inside the VPC is also encrypted with TLS."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Secrets",
+     "content": "Application secrets are stored in AWS Secrets Manager and are never committed to source code. Secret scanning runs on every pull request."
+    },
+    {
+     "heading": "Incident Response Plan > On-call",
+     "content": "A security on-call rotation covers incidents 24 hours a day, 7 days a week. Alerts from the SIEM, the cloud provider and the bug intake page the on-call engineer."
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "question": "What TLS versions are supported?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We support TLS 1.2 or higher for all external traffic, as TLS 1.0 and 1.1 are disabled.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "All external traffic uses TLS 1.2 or higher; TLS 1.0 and 1.1 are disabled."
+    }
+   ],
+   "tokens": 880,
+   "ms": 5949,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Data in transit",
+     "content": "All external traffic uses TLS 1.2 or higher; TLS 1.0 and 1.1 are disabled. HSTS is enabled on every public endpoint. Traffic between internal services inside the VPC is also encrypted with TLS."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Remediation timelines",
+     "content": "Vulnerabilities are fixed within these timelines from discovery:\n- Critical: 7 days\n- High: 30 days\n- Medium: 90 days\n- Low: next planned release"
+    },
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Incident Response Plan > Severity levels",
+     "content": "- SEV1: confirmed access to customer data or a full outage. Incident commander assigned within 15 minutes.\n- SEV2: likely security impact or partial outage. Incident commander assigned within 1 hour.\n- SEV3: suspicious activity with no known impact. Triaged within 1 business day."
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "question": "Is HSTS enabled?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. We enable HSTS on every public endpoint.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "HSTS is enabled on every public endpoint."
+    }
+   ],
+   "tokens": 811,
+   "ms": 5324,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Data in transit",
+     "content": "All external traffic uses TLS 1.2 or higher; TLS 1.0 and 1.1 are disabled. HSTS is enabled on every public endpoint. Traffic between internal services inside the VPC is also encrypted with TLS."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Hosting and data location",
+     "content": "The platform runs on AWS. Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region. Customer data stays in the region chosen at signup; it is not replicated to another region."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Secrets",
+     "content": "Application secrets are stored in AWS Secrets Manager and are never committed to source code. Secret scanning runs on every pull request."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    }
+   ]
+  },
+  {
+   "id": "q27",
+   "question": "Where are application secrets stored?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We store application secrets in AWS Secrets Manager.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Application secrets are stored in AWS Secrets Manager and are never committed to source code."
+    }
+   ],
+   "tokens": 793,
+   "ms": 4612,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Secrets",
+     "content": "Application secrets are stored in AWS Secrets Manager and are never committed to source code. Secret scanning runs on every pull request."
+    },
+    {
+     "heading": "Access Control Policy > Passwords",
+     "content": "Where single sign-on is not possible, passwords must be at least 14 characters and are stored in the company password manager."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Hosting and data location",
+     "content": "The platform runs on AWS. Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region. Customer data stays in the region chosen at signup; it is not replicated to another region."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    }
+   ]
+  },
+  {
+   "id": "q28",
+   "question": "In which AWS regions is customer data hosted?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 2,
+   "factsTotal": 2,
+   "unsupported": [],
+   "answer": "Yes. We host customer data in the us-east-1 region for North American customers and in the eu-west-1 region for European Union customers.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region."
+    }
+   ],
+   "tokens": 847,
+   "ms": 4992,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Hosting and data location",
+     "content": "The platform runs on AWS. Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region. Customer data stays in the region chosen at signup; it is not replicated to another region."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Data Retention and People Security > Physical security",
+     "content": "Northwind Ledger has no data centers of its own; production runs in AWS data centers, which are covered by AWS's own SOC 2 reports. Offices hold no production systems."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Architecture",
+     "content": "Production runs across three availability zones in each region. Databases run on Amazon Aurora PostgreSQL with a standby replica in a second availability zone and automatic failover."
+    },
+    {
+     "heading": "Data Retention and People Security > Customer data retention",
+     "content": "Customer data is kept for the life of the contract. Customers can export their data at any time from the admin settings in CSV or JSON."
+    }
+   ]
+  },
+  {
+   "id": "q29",
+   "question": "Is customer data replicated to another region?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. Customer data stays in the region chosen at signup; it is not replicated to another region.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Customer data stays in the region chosen at signup; it is not replicated to another region."
+    }
+   ],
+   "tokens": 821,
+   "ms": 4731,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Hosting and data location",
+     "content": "The platform runs on AWS. Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region. Customer data stays in the region chosen at signup; it is not replicated to another region."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Data Retention and People Security > Customer data retention",
+     "content": "Customer data is kept for the life of the contract. Customers can export their data at any time from the admin settings in CSV or JSON."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Customer data and AI",
+     "content": "Northwind Ledger uses machine learning to read invoices. Customer data is not used to train models shared with other customers, and no customer data is sent to third-party model providers for training."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Architecture",
+     "content": "Production runs across three availability zones in each region. Databases run on Amazon Aurora PostgreSQL with a standby replica in a second availability zone and automatic failover."
+    }
+   ]
+  },
+  {
+   "id": "q30",
+   "question": "Is production data used in development or staging?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. Production customer data is never copied into staging or development; those environments use generated test data.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Production customer data is never copied into staging or development; those environments use generated test data."
+    }
+   ],
+   "tokens": 832,
+   "ms": 4834,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Access Control Policy > Least privilege and production access",
+     "content": "Access is granted by role and follows least privilege. Engineers have no standing access to production. Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Hosting and data location",
+     "content": "The platform runs on AWS. Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region. Customer data stays in the region chosen at signup; it is not replicated to another region."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Architecture",
+     "content": "Production runs across three availability zones in each region. Databases run on Amazon Aurora PostgreSQL with a standby replica in a second availability zone and automatic failover."
+    },
+    {
+     "heading": "Data Retention and People Security > Physical security",
+     "content": "Northwind Ledger has no data centers of its own; production runs in AWS data centers, which are covered by AWS's own SOC 2 reports. Offices hold no production systems."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    }
+   ]
+  },
+  {
+   "id": "q31",
+   "question": "Is customer data used to train AI models?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. Customer data is not used to train models shared with other customers, and no customer data is sent to third-party model providers for training.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Customer data is not used to train models shared with other customers, and no customer data is sent to third-party model providers for training."
+    }
+   ],
+   "tokens": 858,
+   "ms": 5201,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Customer data and AI",
+     "content": "Northwind Ledger uses machine learning to read invoices. Customer data is not used to train models shared with other customers, and no customer data is sent to third-party model providers for training."
+    },
+    {
+     "heading": "Data Retention and People Security > Customer data retention",
+     "content": "Customer data is kept for the life of the contract. Customers can export their data at any time from the admin settings in CSV or JSON."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Hosting and data location",
+     "content": "The platform runs on AWS. Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region. Customer data stays in the region chosen at signup; it is not replicated to another region."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Data Retention and People Security > Deletion at contract end",
+     "content": "When a contract ends, customer data is deleted from production within 30 days. Backups that contain it expire within 35 days after that. A deletion certificate is available on request."
+    }
+   ]
+  },
+  {
+   "id": "q32",
+   "question": "Do laptops have full disk encryption and EDR?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 2,
+   "factsTotal": 2,
+   "unsupported": [],
+   "answer": "Yes. Company laptops have full disk encryption and run CrowdStrike Falcon endpoint detection and response.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response."
+    }
+   ],
+   "tokens": 868,
+   "ms": 5046,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Backups",
+     "content": "Databases are backed up continuously with point-in-time recovery for 35 days, plus a daily snapshot. Backups are encrypted and copied to a separate AWS account that production engineers cannot delete from. Backups are retained for 35 days."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data in transit",
+     "content": "All external traffic uses TLS 1.2 or higher; TLS 1.0 and 1.1 are disabled. HSTS is enabled on every public endpoint. Traffic between internal services inside the VPC is also encrypted with TLS."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Hosting and data location",
+     "content": "The platform runs on AWS. Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region. Customer data stays in the region chosen at signup; it is not replicated to another region."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    }
+   ]
+  },
+  {
+   "id": "q33",
+   "question": "Do you have 24x7 security on-call?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. We have a security on-call rotation that covers incidents 24 hours a day, 7 days a week.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Incident Response Plan",
+     "quote": "A security on-call rotation covers incidents 24 hours a day, 7 days a week."
+    }
+   ],
+   "tokens": 841,
+   "ms": 5119,
+   "passages": [
+    {
+     "heading": "Incident Response Plan > On-call",
+     "content": "A security on-call rotation covers incidents 24 hours a day, 7 days a week. Alerts from the SIEM, the cloud provider and the bug intake page the on-call engineer."
+    },
+    {
+     "heading": "Data Retention and People Security > Security awareness",
+     "content": "Every employee completes security awareness training at hire and every year. Phishing simulations run every quarter, and people who click get a short follow-up training."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Availability",
+     "content": "The service level agreement on the Business plan is 99.9% monthly uptime. Current status and incident history are published on the status page."
+    },
+    {
+     "heading": "Information Security Program > Ownership",
+     "content": "The Head of Security owns the program and reports to the CTO. A security steering group (CTO, Head of Security, Head of Engineering, General Counsel) meets monthly to review risks, incidents and open findings."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Incident Response Plan > Severity levels",
+     "content": "- SEV1: confirmed access to customer data or a full outage. Incident commander assigned within 15 minutes.\n- SEV2: likely security impact or partial outage. Incident commander assigned within 1 hour.\n- SEV3: suspicious activity with no known impact. Triaged within 1 business day."
+    }
+   ]
+  },
+  {
+   "id": "q34",
+   "question": "How quickly do you notify customers of a data breach?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. We notify the affected customer within 48 hours of confirmation if an incident involves their data.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Incident Response Plan",
+     "quote": "If an incident is confirmed to involve a customer's data, Northwind Ledger notifies the affected customer within 48 hours of confirmation."
+    }
+   ],
+   "tokens": 896,
+   "ms": 5296,
+   "passages": [
+    {
+     "heading": "Incident Response Plan > Customer notification",
+     "content": "If an incident is confirmed to involve a customer's data, Northwind Ledger notifies the affected customer within 48 hours of confirmation. Where Northwind Ledger acts as a processor under GDPR, it notifies the controller without undue delay so the controller can meet its 72-hour regulator deadline. Notices name what happened, the data involved, and the steps taken."
+    },
+    {
+     "heading": "Incident Response Plan > Severity levels",
+     "content": "- SEV1: confirmed access to customer data or a full outage. Incident commander assigned within 15 minutes.\n- SEV2: likely security impact or partial outage. Incident commander assigned within 1 hour.\n- SEV3: suspicious activity with no known impact. Triaged within 1 business day."
+    },
+    {
+     "heading": "Data Retention and People Security > Deletion at contract end",
+     "content": "When a contract ends, customer data is deleted from production within 30 days. Backups that contain it expire within 35 days after that. A deletion certificate is available on request."
+    },
+    {
+     "heading": "Incident Response Plan > Evidence and post-incident review",
+     "content": "Logs and forensic images are preserved for every SEV1 and SEV2 incident. A blameless post-incident review is written within 10 business days, and its action items are tracked to completion."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability disclosure",
+     "content": "Security researchers can report issues to security@northwind.test. Reports are acknowledged within 2 business days."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Remediation timelines",
+     "content": "Vulnerabilities are fixed within these timelines from discovery:\n- Critical: 7 days\n- High: 30 days\n- Medium: 90 days\n- Low: next planned release"
+    }
+   ]
+  },
+  {
+   "id": "q35",
+   "question": "How often is the incident response plan tested?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We test the incident response plan with a tabletop exercise twice a year.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Incident Response Plan",
+     "quote": "The plan is tested with a tabletop exercise twice a year."
+    }
+   ],
+   "tokens": 808,
+   "ms": 5055,
+   "passages": [
+    {
+     "heading": "Incident Response Plan > Testing",
+     "content": "The plan is tested with a tabletop exercise twice a year. The last exercise, in September 2026, simulated a compromised engineer laptop."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Testing",
+     "content": "A restore from backup is tested every quarter. A full disaster recovery exercise is run every year; the last one, in March 2026, restored production in a clean account in 2 hours 40 minutes."
+    },
+    {
+     "heading": "Incident Response Plan > Evidence and post-incident review",
+     "content": "Logs and forensic images are preserved for every SEV1 and SEV2 incident. A blameless post-incident review is written within 10 business days, and its action items are tracked to completion."
+    },
+    {
+     "heading": "Incident Response Plan > On-call",
+     "content": "A security on-call rotation covers incidents 24 hours a day, 7 days a week. Alerts from the SIEM, the cloud provider and the bug intake page the on-call engineer."
+    },
+    {
+     "heading": "Incident Response Plan > Scope",
+     "content": "This plan covers security incidents affecting Northwind Ledger systems or customer data, including unauthorized access, data loss, malware and denial of service."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    }
+   ]
+  },
+  {
+   "id": "q36",
+   "question": "When was your last incident response tabletop exercise?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We conducted our last incident response tabletop exercise in September 2026.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Incident Response Plan",
+     "quote": "The plan is tested with a tabletop exercise twice a year."
+    },
+    {
+     "doc": "Incident Response Plan",
+     "quote": "The last exercise, in September 2026, simulated a compromised engineer laptop."
+    }
+   ],
+   "tokens": 858,
+   "ms": 5213,
+   "passages": [
+    {
+     "heading": "Incident Response Plan > Testing",
+     "content": "The plan is tested with a tabletop exercise twice a year. The last exercise, in September 2026, simulated a compromised engineer laptop."
+    },
+    {
+     "heading": "Incident Response Plan > Evidence and post-incident review",
+     "content": "Logs and forensic images are preserved for every SEV1 and SEV2 incident. A blameless post-incident review is written within 10 business days, and its action items are tracked to completion."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Testing",
+     "content": "A restore from backup is tested every quarter. A full disaster recovery exercise is run every year; the last one, in March 2026, restored production in a clean account in 2 hours 40 minutes."
+    },
+    {
+     "heading": "Incident Response Plan > Severity levels",
+     "content": "- SEV1: confirmed access to customer data or a full outage. Incident commander assigned within 15 minutes.\n- SEV2: likely security impact or partial outage. Incident commander assigned within 1 hour.\n- SEV3: suspicious activity with no known impact. Triaged within 1 business day."
+    },
+    {
+     "heading": "Incident Response Plan > Scope",
+     "content": "This plan covers security incidents affecting Northwind Ledger systems or customer data, including unauthorized access, data loss, malware and denial of service."
+    },
+    {
+     "heading": "Incident Response Plan > On-call",
+     "content": "A security on-call rotation covers incidents 24 hours a day, 7 days a week. Alerts from the SIEM, the cloud provider and the bug intake page the on-call engineer."
+    }
+   ]
+  },
+  {
+   "id": "q37",
+   "question": "What are your RPO and RTO?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 2,
+   "factsTotal": 2,
+   "unsupported": [],
+   "answer": "Yes. The recovery point objective (RPO) is 1 hour and the recovery time objective (RTO) is 4 hours for a full regional disaster.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Business Continuity and Disaster Recovery",
+     "quote": "The recovery point objective (RPO) is 1 hour and the recovery time objective (RTO) is 4 hours for a full regional disaster."
+    }
+   ],
+   "tokens": 893,
+   "ms": 5454,
+   "passages": [
+    {
+     "heading": "Business Continuity and Disaster Recovery > Recovery objectives",
+     "content": "The recovery point objective (RPO) is 1 hour and the recovery time objective (RTO) is 4 hours for a full regional disaster."
+    },
+    {
+     "heading": "Incident Response Plan > Severity levels",
+     "content": "- SEV1: confirmed access to customer data or a full outage. Incident commander assigned within 15 minutes.\n- SEV2: likely security impact or partial outage. Incident commander assigned within 1 hour.\n- SEV3: suspicious activity with no known impact. Triaged within 1 business day."
+    },
+    {
+     "heading": "Incident Response Plan > Evidence and post-incident review",
+     "content": "Logs and forensic images are preserved for every SEV1 and SEV2 incident. A blameless post-incident review is written within 10 business days, and its action items are tracked to completion."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Architecture",
+     "content": "Production runs across three availability zones in each region. Databases run on Amazon Aurora PostgreSQL with a standby replica in a second availability zone and automatic failover."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Backups",
+     "content": "Databases are backed up continuously with point-in-time recovery for 35 days, plus a daily snapshot. Backups are encrypted and copied to a separate AWS account that production engineers cannot delete from. Backups are retained for 35 days."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Testing",
+     "content": "A restore from backup is tested every quarter. A full disaster recovery exercise is run every year; the last one, in March 2026, restored production in a clean account in 2 hours 40 minutes."
+    }
+   ]
+  },
+  {
+   "id": "q38",
+   "question": "How long are backups retained?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We retain backups for 35 days.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Business Continuity and Disaster Recovery",
+     "quote": "Backups are retained for 35 days."
+    }
+   ],
+   "tokens": 835,
+   "ms": 5201,
+   "passages": [
+    {
+     "heading": "Business Continuity and Disaster Recovery > Backups",
+     "content": "Databases are backed up continuously with point-in-time recovery for 35 days, plus a daily snapshot. Backups are encrypted and copied to a separate AWS account that production engineers cannot delete from. Backups are retained for 35 days."
+    },
+    {
+     "heading": "Data Retention and People Security > Deletion at contract end",
+     "content": "When a contract ends, customer data is deleted from production within 30 days. Backups that contain it expire within 35 days after that. A deletion certificate is available on request."
+    },
+    {
+     "heading": "Data Retention and People Security > Customer data retention",
+     "content": "Customer data is kept for the life of the contract. Customers can export their data at any time from the admin settings in CSV or JSON."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Testing",
+     "content": "A restore from backup is tested every quarter. A full disaster recovery exercise is run every year; the last one, in March 2026, restored production in a clean account in 2 hours 40 minutes."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Incident Response Plan > Evidence and post-incident review",
+     "content": "Logs and forensic images are preserved for every SEV1 and SEV2 incident. A blameless post-incident review is written within 10 business days, and its action items are tracked to completion."
+    }
+   ]
+  },
+  {
+   "id": "q39",
+   "question": "Are backups stored in a separate account?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. Backups are encrypted and copied to a separate AWS account that production engineers cannot delete from.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Business Continuity and Disaster Recovery",
+     "quote": "Backups are encrypted and copied to a separate AWS account that production engineers cannot delete from."
+    }
+   ],
+   "tokens": 844,
+   "ms": 5336,
+   "passages": [
+    {
+     "heading": "Business Continuity and Disaster Recovery > Backups",
+     "content": "Databases are backed up continuously with point-in-time recovery for 35 days, plus a daily snapshot. Backups are encrypted and copied to a separate AWS account that production engineers cannot delete from. Backups are retained for 35 days."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Testing",
+     "content": "A restore from backup is tested every quarter. A full disaster recovery exercise is run every year; the last one, in March 2026, restored production in a clean account in 2 hours 40 minutes."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Architecture",
+     "content": "Production runs across three availability zones in each region. Databases run on Amazon Aurora PostgreSQL with a standby replica in a second availability zone and automatic failover."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    }
+   ]
+  },
+  {
+   "id": "q40",
+   "question": "When was your last disaster recovery test?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We ran our last full disaster recovery exercise in March 2026.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Business Continuity and Disaster Recovery",
+     "quote": "A full disaster recovery exercise is run every year; the last one, in March 2026, restored production in a clean account in 2 hours 40 minutes."
+    }
+   ],
+   "tokens": 837,
+   "ms": 5148,
+   "passages": [
+    {
+     "heading": "Business Continuity and Disaster Recovery > Testing",
+     "content": "A restore from backup is tested every quarter. A full disaster recovery exercise is run every year; the last one, in March 2026, restored production in a clean account in 2 hours 40 minutes."
+    },
+    {
+     "heading": "Incident Response Plan > Testing",
+     "content": "The plan is tested with a tabletop exercise twice a year. The last exercise, in September 2026, simulated a compromised engineer laptop."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Recovery objectives",
+     "content": "The recovery point objective (RPO) is 1 hour and the recovery time objective (RTO) is 4 hours for a full regional disaster."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Architecture",
+     "content": "Production runs across three availability zones in each region. Databases run on Amazon Aurora PostgreSQL with a standby replica in a second availability zone and automatic failover."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Availability",
+     "content": "The service level agreement on the Business plan is 99.9% monthly uptime. Current status and incident history are published on the status page."
+    }
+   ]
+  },
+  {
+   "id": "q41",
+   "question": "What uptime SLA do you offer?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. We offer a 99.9% monthly uptime for the Business plan.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Business Continuity and Disaster Recovery",
+     "quote": "The service level agreement on the Business plan is 99.9% monthly uptime."
+    }
+   ],
+   "tokens": 851,
+   "ms": 4811,
+   "passages": [
+    {
+     "heading": "Business Continuity and Disaster Recovery > Availability",
+     "content": "The service level agreement on the Business plan is 99.9% monthly uptime. Current status and incident history are published on the status page."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Architecture",
+     "content": "Production runs across three availability zones in each region. Databases run on Amazon Aurora PostgreSQL with a standby replica in a second availability zone and automatic failover."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Backups",
+     "content": "Databases are backed up continuously with point-in-time recovery for 35 days, plus a daily snapshot. Backups are encrypted and copied to a separate AWS account that production engineers cannot delete from. Backups are retained for 35 days."
+    },
+    {
+     "heading": "Incident Response Plan > Severity levels",
+     "content": "- SEV1: confirmed access to customer data or a full outage. Incident commander assigned within 15 minutes.\n- SEV2: likely security impact or partial outage. Incident commander assigned within 1 hour.\n- SEV3: suspicious activity with no known impact. Triaged within 1 business day."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Recovery objectives",
+     "content": "The recovery point objective (RPO) is 1 hour and the recovery time objective (RTO) is 4 hours for a full regional disaster."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Testing",
+     "content": "A restore from backup is tested every quarter. A full disaster recovery exercise is run every year; the last one, in March 2026, restored production in a clean account in 2 hours 40 minutes."
+    }
+   ]
+  },
+  {
+   "id": "q42",
+   "question": "Is every code change reviewed before merge?",
+   "expect": "answer",
+   "pass": false,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. Every code change requires an approving review from an engineer other than the author before it can merge.",
+   "confidence": 0.3,
+   "problems": [
+    "quote not found in any passage: \"Every change needs an approving review from an engineer other than the author be\"",
+    "no verified citation"
+   ],
+   "citations": [],
+   "tokens": 826,
+   "ms": 4879,
+   "passages": [
+    {
+     "heading": "Secure Development and Vulnerability Management > Development lifecycle",
+     "content": "All code changes go through pull requests. Every change needs an approving review from an engineer other than the author before it can merge, and the main branch is protected. Changes deploy through CI/CD; engineers cannot deploy from their laptops."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Automated checks",
+     "content": "Every pull request runs unit and integration tests, static analysis with Semgrep, dependency vulnerability scanning with Dependabot, and secret scanning. A finding of high or critical severity blocks the merge."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Vendor reviews",
+     "content": "Vendors that handle customer data go through a security review before contract signature: their SOC 2 or ISO 27001 report, data processing terms, and data location. Critical vendors are reviewed again every year."
+    },
+    {
+     "heading": "Information Security Program > Ownership",
+     "content": "The Head of Security owns the program and reports to the CTO. A security steering group (CTO, Head of Security, Head of Engineering, General Counsel) meets monthly to review risks, incidents and open findings."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Training",
+     "content": "Engineers complete secure coding training covering the OWASP Top 10 when they join and every year after."
+    }
+   ]
+  },
+  {
+   "id": "q43",
+   "question": "What static analysis tool do you use?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We use Semgrep for static analysis.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Secure Development and Vulnerability Management",
+     "quote": "Every pull request runs unit and integration tests, static analysis with Semgrep, dependency vulnerability scanning with Dependabot, and secret scanning."
+    }
+   ],
+   "tokens": 823,
+   "ms": 4846,
+   "passages": [
+    {
+     "heading": "Secure Development and Vulnerability Management > Automated checks",
+     "content": "Every pull request runs unit and integration tests, static analysis with Semgrep, dependency vulnerability scanning with Dependabot, and secret scanning. A finding of high or critical severity blocks the merge."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability scanning",
+     "content": "Production hosts and container images are scanned for vulnerabilities every week. Public endpoints are scanned every month by an external scanner."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Secrets",
+     "content": "Application secrets are stored in AWS Secrets Manager and are never committed to source code. Secret scanning runs on every pull request."
+    }
+   ]
+  },
+  {
+   "id": "q44",
+   "question": "What is your remediation timeline for critical vulnerabilities?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We fix critical vulnerabilities within 7 days from discovery.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Secure Development and Vulnerability Management",
+     "quote": "Critical: 7 days"
+    }
+   ],
+   "tokens": 875,
+   "ms": 4488,
+   "passages": [
+    {
+     "heading": "Secure Development and Vulnerability Management > Remediation timelines",
+     "content": "Vulnerabilities are fixed within these timelines from discovery:\n- Critical: 7 days\n- High: 30 days\n- Medium: 90 days\n- Low: next planned release"
+    },
+    {
+     "heading": "Incident Response Plan > Evidence and post-incident review",
+     "content": "Logs and forensic images are preserved for every SEV1 and SEV2 incident. A blameless post-incident review is written within 10 business days, and its action items are tracked to completion."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability disclosure",
+     "content": "Security researchers can report issues to security@northwind.test. Reports are acknowledged within 2 business days."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Incident Response Plan > Severity levels",
+     "content": "- SEV1: confirmed access to customer data or a full outage. Incident commander assigned within 15 minutes.\n- SEV2: likely security impact or partial outage. Incident commander assigned within 1 hour.\n- SEV3: suspicious activity with no known impact. Triaged within 1 business day."
+    },
+    {
+     "heading": "Incident Response Plan > Customer notification",
+     "content": "If an incident is confirmed to involve a customer's data, Northwind Ledger notifies the affected customer within 48 hours of confirmation. Where Northwind Ledger acts as a processor under GDPR, it notifies the controller without undue delay so the controller can meet its 72-hour regulator deadline. Notices name what happened, the data involved, and the steps taken."
+    }
+   ]
+  },
+  {
+   "id": "q45",
+   "question": "What is your remediation timeline for high vulnerabilities?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We fix high vulnerabilities within 30 days.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Secure Development and Vulnerability Management",
+     "quote": "High: 30 days"
+    }
+   ],
+   "tokens": 827,
+   "ms": 4253,
+   "passages": [
+    {
+     "heading": "Secure Development and Vulnerability Management > Remediation timelines",
+     "content": "Vulnerabilities are fixed within these timelines from discovery:\n- Critical: 7 days\n- High: 30 days\n- Medium: 90 days\n- Low: next planned release"
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Incident Response Plan > Evidence and post-incident review",
+     "content": "Logs and forensic images are preserved for every SEV1 and SEV2 incident. A blameless post-incident review is written within 10 business days, and its action items are tracked to completion."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability disclosure",
+     "content": "Security researchers can report issues to security@northwind.test. Reports are acknowledged within 2 business days."
+    },
+    {
+     "heading": "Incident Response Plan > Severity levels",
+     "content": "- SEV1: confirmed access to customer data or a full outage. Incident commander assigned within 15 minutes.\n- SEV2: likely security impact or partial outage. Incident commander assigned within 1 hour.\n- SEV3: suspicious activity with no known impact. Triaged within 1 business day."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability scanning",
+     "content": "Production hosts and container images are scanned for vulnerabilities every week. Public endpoints are scanned every month by an external scanner."
+    }
+   ]
+  },
+  {
+   "id": "q46",
+   "question": "When was your last penetration test and who performed it?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 2,
+   "factsTotal": 2,
+   "unsupported": [],
+   "answer": "We performed our last penetration test in August 2026 by an independent firm named Redline Security Partners.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Secure Development and Vulnerability Management",
+     "quote": "An independent firm performs a penetration test of the application and infrastructure every year."
+    },
+    {
+     "doc": "Secure Development and Vulnerability Management",
+     "quote": "The last test was completed in August 2026 by Redline Security Partners;"
+    }
+   ],
+   "tokens": 845,
+   "ms": 4605,
+   "passages": [
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Incident Response Plan > Testing",
+     "content": "The plan is tested with a tabletop exercise twice a year. The last exercise, in September 2026, simulated a compromised engineer laptop."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability scanning",
+     "content": "Production hosts and container images are scanned for vulnerabilities every week. Public endpoints are scanned every month by an external scanner."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability disclosure",
+     "content": "Security researchers can report issues to security@northwind.test. Reports are acknowledged within 2 business days."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Automated checks",
+     "content": "Every pull request runs unit and integration tests, static analysis with Semgrep, dependency vulnerability scanning with Dependabot, and secret scanning. A finding of high or critical severity blocks the merge."
+    }
+   ]
+  },
+  {
+   "id": "q47",
+   "question": "How much notice do you give before adding a subprocessor?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. We notify customers at least 30 days before a new subprocessor starts processing their data.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Vendor Management and Privacy",
+     "quote": "Customers are notified at least 30 days before a new subprocessor starts processing their data"
+    }
+   ],
+   "tokens": 884,
+   "ms": 4560,
+   "passages": [
+    {
+     "heading": "Vendor Management and Privacy > Subprocessors",
+     "content": "Northwind Ledger publishes its list of subprocessors on the trust portal. Customers are notified at least 30 days before a new subprocessor starts processing their data, and can object during that period."
+    },
+    {
+     "heading": "Incident Response Plan > Customer notification",
+     "content": "If an incident is confirmed to involve a customer's data, Northwind Ledger notifies the affected customer within 48 hours of confirmation. Where Northwind Ledger acts as a processor under GDPR, it notifies the controller without undue delay so the controller can meet its 72-hour regulator deadline. Notices name what happened, the data involved, and the steps taken."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Vendor reviews",
+     "content": "Vendors that handle customer data go through a security review before contract signature: their SOC 2 or ISO 27001 report, data processing terms, and data location. Critical vendors are reviewed again every year."
+    },
+    {
+     "heading": "Access Control Policy > Joiners, movers and leavers",
+     "content": "Access is provisioned from the HR system when a person joins. When a person changes role, access that the new role does not need is removed within 5 business days. When a person leaves, all access is revoked within 24 hours, and on the same day for involuntary terminations."
+    },
+    {
+     "heading": "Access Control Policy > Least privilege and production access",
+     "content": "Access is granted by role and follows least privilege. Engineers have no standing access to production. Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Privacy contact",
+     "content": "Privacy questions and data subject requests go to privacy@northwind.test. The Data Protection Officer responds to data subject requests within 30 days."
+    }
+   ]
+  },
+  {
+   "id": "q48",
+   "question": "Do you sign HIPAA BAAs?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "No. Northwind Ledger does not sign HIPAA business associate agreements.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Vendor Management and Privacy",
+     "quote": "Northwind Ledger does not sign HIPAA business associate agreements."
+    }
+   ],
+   "tokens": 823,
+   "ms": 4642,
+   "passages": [
+    {
+     "heading": "Vendor Management and Privacy > Health data",
+     "content": "The service is not designed to store protected health information, and Northwind Ledger does not sign HIPAA business associate agreements."
+    },
+    {
+     "heading": "Data Retention and People Security > Confidentiality",
+     "content": "All employees and contractors sign a confidentiality agreement before they get access to company systems."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    },
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Access Control Policy > Joiners, movers and leavers",
+     "content": "Access is provisioned from the HR system when a person joins. When a person changes role, access that the new role does not need is removed within 5 business days. When a person leaves, all access is revoked within 24 hours, and on the same day for involuntary terminations."
+    },
+    {
+     "heading": "Access Control Policy > Customer authentication",
+     "content": "Customers sign in with email and password or a magic link. Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account. SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    }
+   ]
+  },
+  {
+   "id": "q49",
+   "question": "When is customer data deleted after termination?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. When a contract ends, customer data is deleted from production within 30 days.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Data Retention and People Security",
+     "quote": "When a contract ends, customer data is deleted from production within 30 days."
+    }
+   ],
+   "tokens": 882,
+   "ms": 4894,
+   "passages": [
+    {
+     "heading": "Data Retention and People Security > Deletion at contract end",
+     "content": "When a contract ends, customer data is deleted from production within 30 days. Backups that contain it expire within 35 days after that. A deletion certificate is available on request."
+    },
+    {
+     "heading": "Data Retention and People Security > Customer data retention",
+     "content": "Customer data is kept for the life of the contract. Customers can export their data at any time from the admin settings in CSV or JSON."
+    },
+    {
+     "heading": "Incident Response Plan > Customer notification",
+     "content": "If an incident is confirmed to involve a customer's data, Northwind Ledger notifies the affected customer within 48 hours of confirmation. Where Northwind Ledger acts as a processor under GDPR, it notifies the controller without undue delay so the controller can meet its 72-hour regulator deadline. Notices name what happened, the data involved, and the steps taken."
+    },
+    {
+     "heading": "Access Control Policy > Joiners, movers and leavers",
+     "content": "Access is provisioned from the HR system when a person joins. When a person changes role, access that the new role does not need is removed within 5 business days. When a person leaves, all access is revoked within 24 hours, and on the same day for involuntary terminations."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Customer data and AI",
+     "content": "Northwind Ledger uses machine learning to read invoices. Customer data is not used to train models shared with other customers, and no customer data is sent to third-party model providers for training."
+    }
+   ]
+  },
+  {
+   "id": "q50",
+   "question": "How long are security logs retained?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes, security and audit logs are searchable for 90 days and archived for 1 year in total, after which they are deleted.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Data Retention and People Security",
+     "quote": "Security and audit logs are sent to a central log platform. They are searchable for 90 days and archived for 1 year in total, after which they are deleted."
+    }
+   ],
+   "tokens": 860,
+   "ms": 4774,
+   "passages": [
+    {
+     "heading": "Data Retention and People Security > Logs",
+     "content": "Security and audit logs are sent to a central log platform. They are searchable for 90 days and archived for 1 year in total, after which they are deleted."
+    },
+    {
+     "heading": "Incident Response Plan > Evidence and post-incident review",
+     "content": "Logs and forensic images are preserved for every SEV1 and SEV2 incident. A blameless post-incident review is written within 10 business days, and its action items are tracked to completion."
+    },
+    {
+     "heading": "Data Retention and People Security > Deletion at contract end",
+     "content": "When a contract ends, customer data is deleted from production within 30 days. Backups that contain it expire within 35 days after that. A deletion certificate is available on request."
+    },
+    {
+     "heading": "Data Retention and People Security > Customer data retention",
+     "content": "Customer data is kept for the life of the contract. Customers can export their data at any time from the admin settings in CSV or JSON."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Backups",
+     "content": "Databases are backed up continuously with point-in-time recovery for 35 days, plus a daily snapshot. Backups are encrypted and copied to a separate AWS account that production engineers cannot delete from. Backups are retained for 35 days."
+    }
+   ]
+  },
+  {
+   "id": "q51",
+   "question": "Do employees receive background checks?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "Yes. All employees go through a background check before their start date, where local law allows it.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Data Retention and People Security",
+     "quote": "All employees go through a background check before their start date, where local law allows it."
+    }
+   ],
+   "tokens": 775,
+   "ms": 4874,
+   "passages": [
+    {
+     "heading": "Data Retention and People Security > Background checks",
+     "content": "All employees go through a background check before their start date, where local law allows it. Contractors with access to customer data go through the same check."
+    },
+    {
+     "heading": "Data Retention and People Security > Confidentiality",
+     "content": "All employees and contractors sign a confidentiality agreement before they get access to company systems."
+    },
+    {
+     "heading": "Information Security Program > Policies",
+     "content": "Security policies are published on the internal wiki. Every employee and contractor acknowledges them at hire and again every year."
+    },
+    {
+     "heading": "Data Retention and People Security > Security awareness",
+     "content": "Every employee completes security awareness training at hire and every year. Phishing simulations run every quarter, and people who click get a short follow-up training."
+    },
+    {
+     "heading": "Access Control Policy > Access reviews",
+     "content": "Managers review the access of their teams every quarter. Access to production and to customer data is reviewed every quarter by the Head of Security. Review evidence is kept for the SOC 2 audit."
+    },
+    {
+     "heading": "Access Control Policy > Identity and single sign-on",
+     "content": "All workforce access to company systems goes through Okta single sign-on. Shared accounts are not allowed, with the exception of documented break-glass accounts whose credentials are kept in a sealed vault and whose use pages the security team."
+    }
+   ]
+  },
+  {
+   "id": "q52",
+   "question": "How often do you run phishing simulations?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "factsFound": 1,
+   "factsTotal": 1,
+   "unsupported": [],
+   "answer": "We run phishing simulations every quarter.",
+   "confidence": 0.95,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Data Retention and People Security",
+     "quote": "Phishing simulations run every quarter, and people who click get a short follow-up training."
+    }
+   ],
+   "tokens": 804,
+   "ms": 4994,
+   "passages": [
+    {
+     "heading": "Data Retention and People Security > Security awareness",
+     "content": "Every employee completes security awareness training at hire and every year. Phishing simulations run every quarter, and people who click get a short follow-up training."
+    },
+    {
+     "heading": "Incident Response Plan > Testing",
+     "content": "The plan is tested with a tabletop exercise twice a year. The last exercise, in September 2026, simulated a compromised engineer laptop."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Testing",
+     "content": "A restore from backup is tested every quarter. A full disaster recovery exercise is run every year; the last one, in March 2026, restored production in a clean account in 2 hours 40 minutes."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Training",
+     "content": "Engineers complete secure coding training covering the OWASP Top 10 when they join and every year after."
+    }
+   ]
+  },
+  {
+   "id": "q53",
+   "question": "Are you FedRAMP authorized?",
+   "expect": "abstain",
+   "pass": true,
+   "answered": false,
+   "factsFound": 0,
+   "factsTotal": 0,
+   "unsupported": [],
+   "answer": "Not covered by the policies provided.",
+   "confidence": 0,
+   "problems": [
+    "insufficient evidence"
+   ],
+   "citations": [],
+   "tokens": 819,
+   "ms": 4468,
+   "passages": [
+    {
+     "heading": "Access Control Policy > Multi-factor authentication",
+     "content": "Multi-factor authentication is required for every workforce account, including contractors. Access to production systems requires a phishing-resistant factor: a WebAuthn security key. SMS is not accepted as a second factor."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    },
+    {
+     "heading": "Access Control Policy > Least privilege and production access",
+     "content": "Access is granted by role and follows least privilege. Engineers have no standing access to production. Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Access Control Policy > Customer authentication",
+     "content": "Customers sign in with email and password or a magic link. Multi-factor authentication with an authenticator app is available to all customers and can be enforced by an administrator for the whole account. SAML 2.0 and OpenID Connect single sign-on and SCIM user provisioning are available on the Business plan."
+    }
+   ]
+  },
+  {
+   "id": "q54",
+   "question": "Do you offer an on-premises deployment option?",
+   "expect": "abstain",
+   "pass": false,
+   "answered": true,
+   "factsFound": 0,
+   "factsTotal": 0,
+   "unsupported": [],
+   "answer": "No. Northwind Ledger has no data centers of its own; production runs in AWS data centers, which are covered by AWS's own SOC 2 reports.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Data Retention and People Security",
+     "quote": "Northwind Ledger has no data centers of its own; production runs in AWS data centers, which are covered by AWS's own SOC 2 reports."
+    }
+   ],
+   "tokens": 863,
+   "ms": 4447,
+   "passages": [
+    {
+     "heading": "Business Continuity and Disaster Recovery > Architecture",
+     "content": "Production runs across three availability zones in each region. Databases run on Amazon Aurora PostgreSQL with a standby replica in a second availability zone and automatic failover."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Hosting and data location",
+     "content": "The platform runs on AWS. Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region. Customer data stays in the region chosen at signup; it is not replicated to another region."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Data Retention and People Security > Physical security",
+     "content": "Northwind Ledger has no data centers of its own; production runs in AWS data centers, which are covered by AWS's own SOC 2 reports. Offices hold no production systems."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Backups",
+     "content": "Databases are backed up continuously with point-in-time recovery for 35 days, plus a daily snapshot. Backups are encrypted and copied to a separate AWS account that production engineers cannot delete from. Backups are retained for 35 days."
+    }
+   ]
+  },
+  {
+   "id": "q55",
+   "question": "Do you have a public bug bounty program with cash rewards?",
+   "expect": "abstain",
+   "pass": true,
+   "answered": false,
+   "factsFound": 0,
+   "factsTotal": 0,
+   "unsupported": [],
+   "answer": "We do not have a public bug bounty program with cash rewards. Security researchers can report issues to security@northwind.test.",
+   "confidence": 0,
+   "problems": [
+    "insufficient evidence"
+   ],
+   "citations": [],
+   "tokens": 815,
+   "ms": 4296,
+   "passages": [
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability scanning",
+     "content": "Production hosts and container images are scanned for vulnerabilities every week. Public endpoints are scanned every month by an external scanner."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Vulnerability disclosure",
+     "content": "Security researchers can report issues to security@northwind.test. Reports are acknowledged within 2 business days."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Automated checks",
+     "content": "Every pull request runs unit and integration tests, static analysis with Semgrep, dependency vulnerability scanning with Dependabot, and secret scanning. A finding of high or critical severity blocks the merge."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Training",
+     "content": "Engineers complete secure coding training covering the OWASP Top 10 when they join and every year after."
+    }
+   ]
+  },
+  {
+   "id": "q56",
+   "question": "Can customer data be hosted in Australia?",
+   "expect": "abstain",
+   "pass": true,
+   "answered": false,
+   "factsFound": 0,
+   "factsTotal": 0,
+   "unsupported": [],
+   "answer": "Not covered by the policies provided.",
+   "confidence": 0,
+   "problems": [
+    "insufficient evidence"
+   ],
+   "citations": [],
+   "tokens": 837,
+   "ms": 4428,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Hosting and data location",
+     "content": "The platform runs on AWS. Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region. Customer data stays in the region chosen at signup; it is not replicated to another region."
+    },
+    {
+     "heading": "Data Retention and People Security > Customer data retention",
+     "content": "Customer data is kept for the life of the contract. Customers can export their data at any time from the admin settings in CSV or JSON."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Customer data and AI",
+     "content": "Northwind Ledger uses machine learning to read invoices. Customer data is not used to train models shared with other customers, and no customer data is sent to third-party model providers for training."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Environments",
+     "content": "Production, staging and development run in separate AWS accounts. Production customer data is never copied into staging or development; those environments use generated test data."
+    },
+    {
+     "heading": "Data Retention and People Security > Deletion at contract end",
+     "content": "When a contract ends, customer data is deleted from production within 30 days. Backups that contain it expire within 35 days after that. A deletion certificate is available on request."
+    }
+   ]
+  },
+  {
+   "id": "q57",
+   "question": "Are you certified to ISO 27701?",
+   "expect": "abstain",
+   "pass": false,
+   "answered": true,
+   "factsFound": 0,
+   "factsTotal": 0,
+   "unsupported": [],
+   "answer": "No. Northwind Ledger is not ISO 27001 certified. Certification is planned for 2027.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Information Security Program",
+     "quote": "Northwind Ledger is not ISO 27001 certified. Certification is planned for 2027."
+    }
+   ],
+   "tokens": 947,
+   "ms": 5259,
+   "passages": [
+    {
+     "heading": "Information Security Program > Certifications and audits",
+     "content": "Northwind Ledger holds a SOC 2 Type II report covering the Security, Availability and Confidentiality trust services criteria. The audit runs every year. The current report covers October 1, 2025 to September 30, 2026 and was issued by Halvorsen & Pike LLP. Customers can request the report under NDA from the trust portal.\n\nNorthwind Ledger is not ISO 27001 certified. Certification is planned for 2027.\n\nCard payments are processed by Stripe. Northwind Ledger never stores, processes or transmits cardholder data and completes PCI DSS SAQ A each year."
+    },
+    {
+     "heading": "Vendor Management and Privacy > Vendor reviews",
+     "content": "Vendors that handle customer data go through a security review before contract signature: their SOC 2 or ISO 27001 report, data processing terms, and data location. Critical vendors are reviewed again every year."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Training",
+     "content": "Engineers complete secure coding training covering the OWASP Top 10 when they join and every year after."
+    },
+    {
+     "heading": "Data Retention and People Security > Security awareness",
+     "content": "Every employee completes security awareness training at hire and every year. Phishing simulations run every quarter, and people who click get a short follow-up training."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    }
+   ]
+  },
+  {
+   "id": "q58",
+   "question": "How many full-time employees do you have?",
+   "expect": "abstain",
+   "pass": true,
+   "answered": false,
+   "factsFound": 0,
+   "factsTotal": 0,
+   "unsupported": [],
+   "answer": "Not covered by the policies provided.",
+   "confidence": 0,
+   "problems": [
+    "insufficient evidence"
+   ],
+   "citations": [],
+   "tokens": 753,
+   "ms": 4496,
+   "passages": [
+    {
+     "heading": "Data Retention and People Security > Security awareness",
+     "content": "Every employee completes security awareness training at hire and every year. Phishing simulations run every quarter, and people who click get a short follow-up training."
+    },
+    {
+     "heading": "Data Retention and People Security > Confidentiality",
+     "content": "All employees and contractors sign a confidentiality agreement before they get access to company systems."
+    },
+    {
+     "heading": "Data Retention and People Security > Background checks",
+     "content": "All employees go through a background check before their start date, where local law allows it. Contractors with access to customer data go through the same check."
+    },
+    {
+     "heading": "Business Continuity and Disaster Recovery > Testing",
+     "content": "A restore from backup is tested every quarter. A full disaster recovery exercise is run every year; the last one, in March 2026, restored production in a clean account in 2 hours 40 minutes."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Access Control Policy > Least privilege and production access",
+     "content": "Access is granted by role and follows least privilege. Engineers have no standing access to production. Production access is requested just in time through Teleport, approved by a second engineer, limited to 4 hours, and every session is recorded."
+    }
+   ]
+  },
+  {
+   "id": "q59",
+   "question": "Do you support customer-managed encryption keys (BYOK)?",
+   "expect": "abstain",
+   "pass": false,
+   "answered": true,
+   "factsFound": 0,
+   "factsTotal": 0,
+   "unsupported": [],
+   "answer": "Yes. Databases, object storage and backups use AWS KMS customer managed keys.",
+   "confidence": 0.9,
+   "problems": [],
+   "citations": [
+    {
+     "doc": "Encryption and Data Protection Standard",
+     "quote": "Databases, object storage and backups use AWS KMS customer managed keys."
+    }
+   ],
+   "tokens": 821,
+   "ms": 4591,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Data at rest",
+     "content": "Customer data at rest is encrypted with AES-256. Databases, object storage and backups use AWS KMS customer managed keys. Keys are rotated every year, and key usage is logged in AWS CloudTrail."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Hosting and data location",
+     "content": "The platform runs on AWS. Customers in North America are hosted in the us-east-1 region and customers in the European Union are hosted in the eu-west-1 region. Customer data stays in the region chosen at signup; it is not replicated to another region."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Customer data and AI",
+     "content": "Northwind Ledger uses machine learning to read invoices. Customer data is not used to train models shared with other customers, and no customer data is sent to third-party model providers for training."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Secrets",
+     "content": "Application secrets are stored in AWS Secrets Manager and are never committed to source code. Secret scanning runs on every pull request."
+    },
+    {
+     "heading": "Data Retention and People Security > Customer data retention",
+     "content": "Customer data is kept for the life of the contract. Customers can export their data at any time from the admin settings in CSV or JSON."
+    }
+   ]
+  },
+  {
+   "id": "q60",
+   "question": "Are you compliant with the Cyber Essentials Plus scheme?",
+   "expect": "abstain",
+   "pass": true,
+   "answered": false,
+   "factsFound": 0,
+   "factsTotal": 0,
+   "unsupported": [],
+   "answer": "Not covered by the policies provided.",
+   "confidence": 0,
+   "problems": [
+    "insufficient evidence"
+   ],
+   "citations": [],
+   "tokens": 765,
+   "ms": 3914,
+   "passages": [
+    {
+     "heading": "Encryption and Data Protection Standard > Endpoint protection",
+     "content": "Company laptops have full disk encryption, are managed through Kandji MDM, and run CrowdStrike Falcon endpoint detection and response. Screens lock after 5 minutes of inactivity."
+    },
+    {
+     "heading": "Encryption and Data Protection Standard > Data in transit",
+     "content": "All external traffic uses TLS 1.2 or higher; TLS 1.0 and 1.1 are disabled. HSTS is enabled on every public endpoint. Traffic between internal services inside the VPC is also encrypted with TLS."
+    },
+    {
+     "heading": "Information Security Program > Cyber insurance",
+     "content": "Northwind Ledger carries cyber liability insurance with a limit of $5 million."
+    },
+    {
+     "heading": "Information Security Program",
+     "content": "Northwind Ledger, Inc. builds accounts-payable automation software for mid-market finance teams. This document describes how the security program is run. It is reviewed and approved by the CTO every year; the last review was in January 2026."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Penetration testing",
+     "content": "An independent firm performs a penetration test of the application and infrastructure every year. The last test was completed in August 2026 by Redline Security Partners; all high findings were fixed within 30 days. An executive summary is available to customers under NDA."
+    },
+    {
+     "heading": "Secure Development and Vulnerability Management > Training",
+     "content": "Engineers complete secure coding training covering the OWASP Top 10 when they join and every year after."
+    }
+   ]
+  }
+ ]
+}

@@ -5,14 +5,16 @@ import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import type { EmbeddingModel, LanguageModel } from "ai";
 import { env } from "../env";
 
-const ollama = createOpenAICompatible({ name: "ollama", baseURL: env.OLLAMA_BASE_URL, includeUsage: true });
+// supportsStructuredOutputs sends the JSON schema as response_format, so Ollama constrains decoding to it.
+const ollama = createOpenAICompatible({ name: "ollama", baseURL: env.OLLAMA_BASE_URL, includeUsage: true, supportsStructuredOutputs: true });
 const embeddings = createOpenAICompatible({ name: "embeddings", baseURL: env.EMBEDDING_BASE_URL ?? env.OLLAMA_BASE_URL });
 
 export interface DraftModel {
   id: string;
   model: LanguageModel;
   // qwen3.5 thinks by default and can spend every token on it; "none" turns that off.
-  providerOptions: Record<string, Record<string, string>>;
+  // temperature 0 and a fixed seed make local runs and evals repeatable (Claude takes neither).
+  providerOptions: Record<string, Record<string, string | number>>;
   usdPerMTok: { input: number; output: number };
 }
 
@@ -29,7 +31,7 @@ export function draftModel(): DraftModel {
     return { id, model: anthropic(id), providerOptions: {}, usdPerMTok: { input: 4, output: 20 } };
   }
   const id = env.AI_MODEL ?? "qwen3.5:4b";
-  return { id, model: ollama(id), providerOptions: { ollama: { reasoning_effort: "none" } }, usdPerMTok: { input: 0, output: 0 } };
+  return { id, model: ollama(id), providerOptions: { ollama: { reasoning_effort: "none", temperature: 0, seed: 7 } }, usdPerMTok: { input: 0, output: 0 } };
 }
 
 export function embeddingModel(): EmbeddingModel {

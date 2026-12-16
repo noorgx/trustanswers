@@ -2,17 +2,13 @@
 // passages it was given, and every quote must appear in the cited passage word for word
 // (after whitespace and case folding). Answers that fail a check go to review, never out.
 import { generateText, Output } from "ai";
-import { z } from "zod";
+import type { z } from "zod";
 import type { Citation } from "@/db/schema";
 import { type DraftModel, draftModel } from "../ai/models";
 import type { Retrieved } from "../kb/retrieve";
+import { MAX_WORDS, PROMPTS, type PromptVersion, promptVersion } from "./prompts";
 
-export const draftSchema = z.object({
-  status: z.enum(["answered", "insufficient"]),
-  answer: z.string(),
-  confidence: z.number().min(0).max(1),
-  citations: z.array(z.object({ source: z.number().int(), quote: z.string() })),
-});
+export const draftSchema = PROMPTS.v1.schema;
 export type RawDraft = z.infer<typeof draftSchema>;
 
 export interface CheckedDraft {
@@ -24,16 +20,8 @@ export interface CheckedDraft {
 }
 
 export const REVIEW_BELOW = 0.7;
-export const MAX_WORDS = 120;
+export { MAX_WORDS };
 const NO_EVIDENCE = "Not covered by the current knowledge base. Add the relevant policy or answer manually.";
-
-const INSTRUCTIONS = `You answer security questionnaires for a software vendor, using only the numbered policy passages provided.
-Rules:
-- Answer in the vendor's voice ("We ..."), plainly, in at most ${MAX_WORDS} words. Start with Yes or No when the question is yes/no.
-- Every claim must come from the passages. Do not add certifications, numbers, tools or time frames that are not in them.
-- Cite each passage you used: its number and a short quote copied exactly from it.
-- If the passages do not answer the question, set status to "insufficient", leave citations empty and say what is missing.
-- confidence: 0.9+ when a passage states the answer directly, 0.5-0.8 when you combine or infer, below 0.5 when unsure.`;
 
 export function formatPassages(passages: Retrieved[]): string {
   return passages
@@ -56,17 +44,19 @@ export function checkDraft(raw: RawDraft, passages: Retrieved[]): CheckedDraft {
   }
   const citations: Citation[] = [];
   for (const c of raw.citations) {
-    const p = passages[c.source - 1];
+    // Sentence-end punctuation is the model's, not the policy's: "merge." matches "merge,".
+    const quote = c.quote.trim().replace(/[.,;:]+$/, "");
+    if (!quote) continue;
+    // The quote must be verbatim in a provided passage. A wrong passage number alone is not
+    // invention: if the quote is in another provided passage, cite that one instead.
+    const cited = passages[c.source - 1];
+    const p = cited && fold(cited.content).includes(fold(quote)) ? cited : passages.find((x) => fold(x.content).includes(fold(quote)));
     if (!p) {
-      problems.push(`cited passage ${c.source} that was not provided`);
+      problems.push(`quote not found in any passage: "${quote.slice(0, 80)}"`);
       continue;
     }
-    if (!c.quote.trim() || !fold(p.content).includes(fold(c.quote))) {
-      problems.push(`quote not found in passage ${c.source}`);
-      continue;
-    }
-    if (!citations.some((x) => x.chunkId === p.chunkId && x.quote === c.quote)) {
-      citations.push({ chunkId: p.chunkId, documentId: p.documentId, documentTitle: p.documentTitle, quote: c.quote.trim() });
+    if (!citations.some((x) => x.chunkId === p.chunkId && x.quote === quote)) {
+      citations.push({ chunkId: p.chunkId, documentId: p.documentId, documentTitle: p.documentTitle, quote });
     }
   }
   if (citations.length === 0) problems.push("no verified citation");
@@ -83,23 +73,30 @@ export function checkDraft(raw: RawDraft, passages: Retrieved[]): CheckedDraft {
 
 export interface DraftResult extends CheckedDraft {
   model: string;
+  prompt: PromptVersion;
   inputTokens: number;
   outputTokens: number;
 }
 
-export async function draftAnswer(question: string, passages: Retrieved[], m: DraftModel = draftModel()): Promise<DraftResult> {
+export async function draftAnswer(
+  question: string,
+  passages: Retrieved[],
+  m: DraftModel = draftModel(),
+  version: PromptVersion = promptVersion(),
+): Promise<DraftResult> {
   if (passages.length === 0) {
-    return { answer: NO_EVIDENCE, confidence: 0, citations: [], needsReview: true, problems: ["no passages"], model: m.id, inputTokens: 0, outputTokens: 0 };
+    return { answer: NO_EVIDENCE, confidence: 0, citations: [], needsReview: true, problems: ["no passages"], model: m.id, prompt: version, inputTokens: 0, outputTokens: 0 };
   }
+  const p = PROMPTS[version];
   const res = await generateText({
     model: m.model,
-    instructions: INSTRUCTIONS,
+    instructions: p.instructions,
     prompt: `Passages:\n\n${formatPassages(passages)}\n\nQuestion: ${question}`,
-    output: Output.object({ schema: draftSchema }),
+    output: Output.object({ schema: p.schema as typeof draftSchema }),
     providerOptions: m.providerOptions,
     maxOutputTokens: 1024,
     maxRetries: 2,
   });
   const checked = checkDraft(res.output, passages);
-  return { ...checked, model: m.id, inputTokens: res.usage.inputTokens ?? 0, outputTokens: res.usage.outputTokens ?? 0 };
+  return { ...checked, model: m.id, prompt: version, inputTokens: res.usage.inputTokens ?? 0, outputTokens: res.usage.outputTokens ?? 0 };
 }

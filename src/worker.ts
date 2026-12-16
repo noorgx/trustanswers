@@ -26,6 +26,7 @@ async function timed<T>(queue: string, run: () => Promise<T>, outcome: (r: T) =>
     return r;
   } catch (err) {
     jobs.inc({ queue, outcome: "error" });
+    console.error(`[${queue}] job failed:`, err instanceof Error ? err.message : err);
     throw err;
   } finally {
     end();
