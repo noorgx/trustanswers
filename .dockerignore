@@ -1,0 +1,10 @@
+node_modules
+.next
+dist
+.git
+.env
+test-results
+playwright-report
+.playwright-mcp
+docs
+evals/results
