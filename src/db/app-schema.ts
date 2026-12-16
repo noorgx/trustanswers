@@ -106,6 +106,8 @@ export const documents = pgTable(
       .references(() => organization.id, { onDelete: "cascade" }),
     title: text("title").notNull(),
     filename: text("filename").notNull(),
+    // The uploaded text, kept so passages can be rebuilt when chunking or embeddings change.
+    content: text("content").notNull(),
     status: documentStatusEnum("status").notNull().default("processing"),
     chunkCount: integer("chunk_count").notNull().default(0),
     error: text("error"),
@@ -177,6 +179,11 @@ export const questions = pgTable(
     ord: integer("ord").notNull(),
     section: text("section"),
     text: text("text").notNull(),
+    // sha256 of the lowercased, whitespace-collapsed text: finds an approved answer to reuse.
+    normHash: text("norm_hash").notNull(),
+    // Where the draft came from: the model, or an approved answer reused from the library.
+    source: text("source").$type<"model" | "library">(),
+    error: text("error"),
     status: questionStatusEnum("status").notNull().default("pending"),
     answer: text("answer"),
     confidence: numeric("confidence", { precision: 3, scale: 2, mode: "number" }),
@@ -190,6 +197,7 @@ export const questions = pgTable(
   (t) => [
     uniqueIndex("questions_order").on(t.questionnaireId, t.ord),
     index("questions_by_status").on(t.questionnaireId, t.status),
+    index("questions_library").on(t.orgId, t.normHash).where(sql`${t.status} = 'approved'`),
     check("confidence_range", sql`${t.confidence} IS NULL OR (${t.confidence} >= 0 AND ${t.confidence} <= 1)`),
   ],
 );
@@ -224,3 +232,12 @@ export const auditLog = pgTable(
   },
   (t) => [index("audit_by_org_time").on(t.orgId, t.at)],
 );
+
+// Each email goes out once per idempotency key (magic link, invitation, answers ready, payment failed).
+export const sentEmails = pgTable("sent_emails", {
+  idempotencyKey: text("idempotency_key").primaryKey(),
+  to: text("to").notNull(),
+  template: text("template").notNull(),
+  providerId: text("provider_id"),
+  sentAt: ts("sent_at").notNull().defaultNow(),
+});
