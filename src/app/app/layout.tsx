@@ -1,11 +1,9 @@
 import { eq } from "drizzle-orm";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { db } from "@/db/client";
 import { member, organization } from "@/db/schema";
-import { auth } from "@/lib/auth";
 import { PLANS } from "@/server/billing/plans";
 import { allowance } from "@/server/billing/service";
 import { getSession, orgContext } from "@/server/context";
@@ -19,12 +17,8 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
     .innerJoin(organization, eq(organization.id, member.organizationId))
     .where(eq(member.userId, session.user.id));
   if (orgs.length === 0) redirect("/onboarding");
-  let ctx = await orgContext();
-  if (!ctx) {
-    await auth.api.setActiveOrganization({ body: { organizationId: orgs[0].id }, headers: await headers() });
-    ctx = await orgContext();
-    if (!ctx) redirect("/onboarding");
-  }
+  const ctx = await orgContext();
+  if (!ctx) redirect("/onboarding");
   const a = await allowance(ctx.orgId);
 
   return (

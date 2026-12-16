@@ -13,7 +13,8 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "sim": "node sim/server.mjs"
+    "sim": "node sim/server.mjs",
+    "e2e": "tsx tests/e2e/prepare.mts && playwright test"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.121",

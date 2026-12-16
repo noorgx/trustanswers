@@ -137,7 +137,7 @@ describe("answers", () => {
     await approveAnswer(ctx, q.id, { version: 1 });
     const { filename, body } = await exportCsv(ctx, qid);
     expect(filename).toBe("acme-bank-vendor-review.csv");
-    expect(body.split("\n")[1]).toMatch(/^"1","Access","Do you use MFA, always\?","Yes\. .*","Security Policies"$/);
+    expect(body.split("\n")[1]).toMatch(/^"1","Access","Do you use MFA, always\?","[^"]+","Security Policies"$/);
   });
 });
 

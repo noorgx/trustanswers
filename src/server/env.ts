@@ -10,7 +10,8 @@ const schema = z.object({
   // Unset in production: the SDK talks to api.stripe.com. Locally: the Billing simulator.
   STRIPE_API_BASE: z.string().optional(),
 
-  AI_PROVIDER: z.enum(["ollama", "anthropic"]).default("ollama"),
+  // fake: deterministic stand-ins for CI and e2e (src/server/ai/fake.ts).
+  AI_PROVIDER: z.enum(["ollama", "anthropic", "fake"]).default("ollama"),
   AI_MODEL: z.string().optional(),
   OLLAMA_BASE_URL: z.string().default("http://127.0.0.1:11436/v1"),
   EMBEDDING_BASE_URL: z.string().optional(),
