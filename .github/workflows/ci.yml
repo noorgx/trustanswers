@@ -1,0 +1,95 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DATABASE_URL: postgresql://app:app_local_only@localhost:54460/trustanswers
+  TEST_DATABASE_URL: postgresql://app:app_local_only@localhost:54460/trustanswers_test
+  E2E_DATABASE_URL: postgresql://app:app_local_only@localhost:54460/trustanswers_e2e
+  STRIPE_API_BASE: http://localhost:12112
+  E2E_WEBHOOK_URL: http://localhost:3100/api/stripe/webhook
+  MAILPIT_URL: http://localhost:8026
+  SMTP_PORT: "1026"
+  BETTER_AUTH_SECRET: ci_only_secret_0123456789abcdef
+
+jobs:
+  test:
+    name: Lint, types, unit + integration, e2e journey
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env: { POSTGRES_USER: app, POSTGRES_PASSWORD: app_local_only, POSTGRES_DB: trustanswers }
+        ports: ["54460:5432"]
+        options: --health-cmd "pg_isready -U app" --health-interval 3s --health-retries 20
+      mailpit:
+        image: axllent/mailpit:v1.27
+        ports: ["1026:1025", "8026:8025"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      # Stripe Billing simulator, webhooks to the e2e server on :3100.
+      - run: npm run sim &
+        env: { WEBHOOK_URL: http://localhost:3100/api/stripe/webhook, PORT: "12112" }
+      - run: npx vitest run
+      - run: npx next build
+        env: { AI_PROVIDER: fake }
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-traces, path: test-results }
+
+  eval-rescore:
+    name: Eval scores recompute from committed results
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env: { POSTGRES_USER: app, POSTGRES_PASSWORD: app_local_only, POSTGRES_DB: trustanswers }
+        ports: ["54460:5432"]
+        options: --health-cmd "pg_isready -U app" --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      # The model runs need a GPU; CI recomputes the scores from the recorded outputs.
+      - run: for v in v1 v2 v3; do npx tsx evals/run-eval.mts --prompt $v --rescore evals/results/${v}__qwen3.5-4b.json; done
+
+  images:
+    name: Images and Trivy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --target web -t ta-web . && docker build --target worker -t ta-worker .
+      - uses: aquasecurity/trivy-action@0.33.1
+        with: { image-ref: ta-web, severity: "CRITICAL,HIGH", ignore-unfixed: true, exit-code: "1" }
+      - uses: aquasecurity/trivy-action@0.33.1
+        with: { image-ref: ta-worker, severity: "CRITICAL,HIGH", ignore-unfixed: true, exit-code: "1" }
+
+  terraform:
+    name: Terraform validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: deploy/terraform } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: 1.14.0 }
+      - run: terraform fmt -check -recursive && terraform init -backend=false && terraform validate

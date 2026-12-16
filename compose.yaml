@@ -37,8 +37,16 @@ services:
         reservations:
           devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
 
+  migrate:
+    build: { context: ., target: worker }
+    profiles: [app]
+    command: ["node", "dist/migrate.mjs"]
+    environment:
+      DATABASE_URL: postgresql://app:app_local_only@db:5432/trustanswers
+    depends_on: { db: { condition: service_healthy } }
+
   app:
-    build: .
+    build: { context: ., target: web }
     profiles: [app]
     env_file: .env
     environment:
@@ -48,12 +56,11 @@ services:
       SMTP_PORT: "1025"
       OLLAMA_BASE_URL: http://ollama:11434/v1
     ports: ["3000:3000"]
-    depends_on: { db: { condition: service_healthy } }
+    depends_on: { migrate: { condition: service_completed_successfully } }
 
   worker:
-    build: .
+    build: { context: ., target: worker }
     profiles: [app]
-    command: ["node", "dist/worker.mjs"]
     env_file: .env
     environment:
       DATABASE_URL: postgresql://app:app_local_only@db:5432/trustanswers
@@ -61,7 +68,7 @@ services:
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
       OLLAMA_BASE_URL: http://ollama:11434/v1
-    depends_on: { db: { condition: service_healthy } }
+    depends_on: { migrate: { condition: service_completed_successfully } }
 
 volumes:
   db:
