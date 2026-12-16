@@ -3,9 +3,9 @@ import { useTransition } from "react";
 import { toast } from "sonner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { Role } from "@/lib/permissions";
+import { ROLE_LABELS } from "@/lib/roles";
 import { updateRoleAction } from "@/server/actions";
 
-export const ROLE_LABELS: Record<string, string> = { owner: "Owner", admin: "Admin", reviewer: "Reviewer", member: "Member", viewer: "Viewer" };
 
 export function RoleSelect({ memberId, role, disabled }: { memberId: string; role: string; disabled?: boolean }) {
   const [pending, start] = useTransition();
