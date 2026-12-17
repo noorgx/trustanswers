@@ -1,32 +1,13 @@
 # TrustAnswers: B2B SaaS that answers security questionnaires from your own policies
 
-Showcase project (not client work). A full SaaS, not a demo page:
+Showcase project (not client work). A full SaaS, not a demo page. The sample company (Northwind Ledger) and all data are fictional.
 
-- landing page and sign-up
-- teams with roles
-- Stripe per-seat plans plus metered AI usage
-- an AI feature with checked citations
-- transactional email, product analytics and a platform admin view
-
-The sample company (Northwind Ledger) and all data are fictional.
-
-Next.js 16 (App Router) · TypeScript · shadcn/ui · Drizzle + PostgreSQL 17 + pgvector · Better Auth (orgs, roles, magic links) · Stripe Billing (Checkout, portal, seat quantity, Billing Meters) · Vercel AI SDK 7 + Claude / local model · pg-boss · React Email + Resend · PostHog · Playwright · k6 · Terraform (AWS ECS)
+- **Product:** landing page and sign-up, teams with roles, transactional email, product analytics and a platform admin view.
+- **Billing:** Stripe per-seat plans plus metered AI usage.
+- **AI feature:** drafted answers with checked citations.
+- **Stack:** Next.js 16 (App Router), TypeScript, shadcn/ui, Drizzle + PostgreSQL 17 + pgvector, Better Auth (orgs, roles, magic links), Stripe Billing (Checkout, portal, seat quantity, Billing Meters), Vercel AI SDK 7 + Claude / local model, pg-boss, React Email + Resend, PostHog, Playwright, k6, Terraform (AWS ECS).
 
 ![Review screen](docs/screenshots/04-review-drafted.png)
-
-## What it does
-
-1. Sign up, name the workspace, invite the team. Roles: owner, admin, reviewer, member, viewer.
-2. Upload policies (Markdown or text). They are chunked by heading, embedded, and indexed for vector and full-text search.
-3. Import a questionnaire (CSV or paste, up to 500 questions). A worker drafts each answer:
-   - it quotes the passages it used
-   - the server checks every quote word for word against those passages
-   - low confidence or a failed check sends the answer to review
-4. Reviewers edit and approve, then export CSV. Approved answers are reused for the same question later: no model call, no charge.
-5. Billing:
-   - Free: 2 seats, 25 answers a month
-   - Team $20 and Business $45 per seat, with 150 and 400 answers per seat
-   - extra answers cost $0.05 each, through a Stripe meter
 
 ## Results
 
@@ -60,51 +41,25 @@ All measured locally: one RTX 5060 Ti, `qwen3.5:4b` for drafting, `qwen3-embeddi
 | Quota under contention | 10 concurrent answers at the last free slot: exactly 1 succeeds. Without the advisory lock all 10 do (checked by removing it) |
 | Tests | 37 vitest (18 unit, 19 integration on Postgres + the Stripe simulator + SMTP), 2 Playwright end-to-end journeys |
 
-**Cost (estimates, not billed)**
+## What testing found
 
-| Item | Number |
-|---|---|
-| Claude Opus 5.5 per 100 questions | about **$0.54** (50,857 tokens per 60 questions, at $4 in / $20 out) |
-| Model cost per Team seat (150 answers) | about $0.81, 4% of the $20 seat price |
-| AWS (2 web + 1 worker on Fargate 1 vCPU / 3 GB, RDS t4g.medium Multi-AZ, ALB, NAT) | about **$280 a month** before traffic |
+Findings from the eval runs are listed under Results (field order, repeatable runs, the v3 trade, the cases still wrong). Quota under contention was checked by removing the advisory lock: all 10 concurrent answers then succeed.
 
-## Screenshots
+## How it works
 
-A real run: sample policies, the 20-question sample questionnaire, `qwen3.5:4b`, prompt v3.
+**What it does**
 
-| | |
-|---|---|
-| ![Landing](docs/screenshots/01-landing.png) Landing, pricing from the same plan limits the app enforces | ![Onboarding](docs/screenshots/02-onboarding.png) Onboarding: workspace, policies, first questionnaire |
-| ![Overview](docs/screenshots/03-overview.png) Overview | ![Drafted](docs/screenshots/04-review-drafted.png) Drafted answers with verified quotes, lowest confidence first |
-| ![Edit](docs/screenshots/05-edit-answer.png) Reviewer fixes a wrong "Yes." before approving | ![Not covered](docs/screenshots/06-review-not-covered.png) FedRAMP: not in the policies, so no answer is invented |
-| ![Questionnaires](docs/screenshots/07-questionnaires.png) Questionnaires and progress | ![Knowledge base](docs/screenshots/08-knowledge-base.png) Knowledge base: 8 documents, 51 passages |
-| ![Team](docs/screenshots/09-team-roles.png) Team, roles, invitations | ![Billing](docs/screenshots/10-billing.png) Team plan after Checkout: 2 seats, 300 answers, invoice |
-| ![Portal](docs/screenshots/11-stripe-portal-sim.png) Billing portal (local Stripe simulator) | ![Admin](docs/screenshots/12-admin.png) Platform admin: MRR, activation funnel, orgs |
-| ![Email](docs/screenshots/13-email-answers-ready.png) "Answers ready" email (React Email, Mailpit) | ![Sign up](docs/screenshots/02b-sign-up.png) Sign up |
-
-## Architecture
-
-![Containers](docs/diagrams/2-containers.png)
-
-All 9 diagrams are pages of [docs/diagrams/architecture.drawio](docs/diagrams/architecture.drawio). They come from `scripts/generate_diagrams.py`.
-
-1. [context](docs/diagrams/1-context.png)
-2. [containers](docs/diagrams/2-containers.png)
-3. [AWS deployment](docs/diagrams/3-deployment-aws.png)
-4. [data flow](docs/diagrams/4-data-flow.png)
-5. [sequence with failure paths](docs/diagrams/5-sequence.png)
-6. [use cases](docs/diagrams/6-use-cases.png)
-7. [modules](docs/diagrams/7-modules.png)
-8. [ERD](docs/diagrams/8-erd.png)
-9. [state machines](docs/diagrams/9-state-machines.png)
-
-Decisions: [docs/adr](docs/adr):
-
-- auth: Better Auth over Auth.js
-- billing: seats plus a meter
-- retrieval: pgvector plus full text
-- drafting: grounded, quotes checked
-- runtime: ECS and pg-boss
+1. Sign up, name the workspace, invite the team. Roles: owner, admin, reviewer, member, viewer.
+2. Upload policies (Markdown or text). They are chunked by heading, embedded, and indexed for vector and full-text search.
+3. Import a questionnaire (CSV or paste, up to 500 questions). A worker drafts each answer:
+   - it quotes the passages it used
+   - the server checks every quote word for word against those passages
+   - low confidence or a failed check sends the answer to review
+4. Reviewers edit and approve, then export CSV. Approved answers are reused for the same question later: no model call, no charge.
+5. Billing:
+   - Free: 2 seats, 25 answers a month
+   - Team $20 and Business $45 per seat, with 150 and 400 answers per seat
+   - extra answers cost $0.05 each, through a Stripe meter
 
 **How it stays correct**
 
@@ -119,6 +74,20 @@ Decisions: [docs/adr](docs/adr):
 | Tenancy | every customer table has `org_id`; retrieval filters by org in the same SQL (tested: another org gets nothing) |
 | Authorization | `proxy.ts` only redirects; every action and route checks the session and role (`src/server/context.ts`) |
 | Observability | worker Prometheus metrics on :9464 (jobs by outcome, duration); CloudWatch logs and a 5xx alarm in Terraform |
+
+## Screenshots
+
+A real run: sample policies, the 20-question sample questionnaire, `qwen3.5:4b`, prompt v3.
+
+<!-- gallery:screenshots:start -->
+<!-- gallery:screenshots:end -->
+
+## Architecture
+
+<!-- gallery:architecture:start -->
+<!-- gallery:architecture:end -->
+
+All 9 diagrams are pages of [docs/diagrams/architecture.drawio](docs/diagrams/architecture.drawio). They come from `scripts/generate_diagrams.py`.
 
 ## Run it
 
@@ -148,7 +117,7 @@ Whole stack in containers: `docker compose --profile app --profile llm up -d --b
 
 **Stripe locally.** `sim/server.mjs` stands in for Stripe Billing: customers, Checkout in subscription mode, seat quantity changes, the portal, meter events with identifier dedupe, signed webhooks, and period renewals that invoice seats plus metered usage. Response shapes come from Stripe's official OpenAPI spec (`scripts/extract-stripe-contract.mjs`, `contracts/stripe/subset.json`). It is a test stand-in, not a mock of all of Stripe.
 
-## Deploy
+## Cloud version
 
 `deploy/terraform` (`terraform validate` passes):
 
@@ -171,6 +140,25 @@ CI (`.github/workflows/ci.yml`):
 - both images with Trivy
 - Terraform validate
 
+**Cost (estimates, not billed)**
+
+| Item | Number |
+|---|---|
+| Claude Opus 5.5 per 100 questions | about **$0.54** (50,857 tokens per 60 questions, at $4 in / $20 out) |
+| Model cost per Team seat (150 answers) | about $0.81, 4% of the $20 seat price |
+| AWS (2 web + 1 worker on Fargate 1 vCPU / 3 GB, RDS t4g.medium Multi-AZ, ALB, NAT) | about **$280 a month** before traffic |
+
+## Decisions
+
+<!-- gallery:decisions:start -->
+<!-- gallery:decisions:end -->
+
+## Limits
+
+- Policy upload takes Markdown and text. PDF and DOCX parsing is not built.
+- One model runner per GPU caps drafting at about 45 answers a minute. Production scales through the Claude API rate limit instead.
+- The worker image is 1.04 GB because it installs all production dependencies; a slimmer bundle is possible.
+
 ## Todo (needs the owner)
 
 - GitHub Actions billing: CI is committed but has not run.
@@ -178,9 +166,3 @@ CI (`.github/workflows/ci.yml`):
 - Stripe account (test mode): products with lookup keys `team_seat`, `business_seat`, `ai_answer_overage`, a meter `ai_answer`, and a webhook endpoint.
 - Resend domain and key, PostHog project key.
 - AWS account and domain for the deploy.
-
-## Limits
-
-- Policy upload takes Markdown and text. PDF and DOCX parsing is not built.
-- One model runner per GPU caps drafting at about 45 answers a minute. Production scales through the Claude API rate limit instead.
-- The worker image is 1.04 GB because it installs all production dependencies; a slimmer bundle is possible.
