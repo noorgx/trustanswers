@@ -80,11 +80,29 @@ Findings from the eval runs are listed under Results (field order, repeatable ru
 A real run: sample policies, the 20-question sample questionnaire, `qwen3.5:4b`, prompt v3.
 
 <!-- gallery:screenshots:start -->
+14 screenshots from local runs (showcase, not client data).
+
+<table>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/01-landing.png"><img src="docs/screenshots/01-landing.png" alt="Landing, pricing from the same plan limits the app enforces"></a><br><sub>Landing, pricing from the same plan limits the app enforces</sub></td><td width="50%" valign="top"><a href="docs/screenshots/02-onboarding.png"><img src="docs/screenshots/02-onboarding.png" alt="Onboarding: workspace, policies, first questionnaire"></a><br><sub>Onboarding: workspace, policies, first questionnaire</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/02b-sign-up.png"><img src="docs/screenshots/02b-sign-up.png" alt="Sign up"></a><br><sub>Sign up</sub></td><td width="50%" valign="top"><a href="docs/screenshots/03-overview.png"><img src="docs/screenshots/03-overview.png" alt="Overview"></a><br><sub>Overview</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/04-review-drafted.png"><img src="docs/screenshots/04-review-drafted.png" alt="Drafted answers with verified quotes, lowest confidence first"></a><br><sub>Drafted answers with verified quotes, lowest confidence first</sub></td><td width="50%" valign="top"><a href="docs/screenshots/05-edit-answer.png"><img src="docs/screenshots/05-edit-answer.png" alt="Reviewer fixes a wrong "Yes." before approving"></a><br><sub>Reviewer fixes a wrong "Yes." before approving</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/06-review-not-covered.png"><img src="docs/screenshots/06-review-not-covered.png" alt="FedRAMP: not in the policies, so no answer is invented"></a><br><sub>FedRAMP: not in the policies, so no answer is invented</sub></td><td width="50%" valign="top"><a href="docs/screenshots/07-questionnaires.png"><img src="docs/screenshots/07-questionnaires.png" alt="Questionnaires and progress"></a><br><sub>Questionnaires and progress</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/08-knowledge-base.png"><img src="docs/screenshots/08-knowledge-base.png" alt="Knowledge base: 8 documents, 51 passages"></a><br><sub>Knowledge base: 8 documents, 51 passages</sub></td><td width="50%" valign="top"><a href="docs/screenshots/09-team-roles.png"><img src="docs/screenshots/09-team-roles.png" alt="Team, roles, invitations"></a><br><sub>Team, roles, invitations</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/10-billing.png"><img src="docs/screenshots/10-billing.png" alt="Team plan after Checkout: 2 seats, 300 answers, invoice"></a><br><sub>Team plan after Checkout: 2 seats, 300 answers, invoice</sub></td><td width="50%" valign="top"><a href="docs/screenshots/11-stripe-portal-sim.png"><img src="docs/screenshots/11-stripe-portal-sim.png" alt="Billing portal (local Stripe simulator)"></a><br><sub>Billing portal (local Stripe simulator)</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/12-admin.png"><img src="docs/screenshots/12-admin.png" alt="Platform admin: MRR, activation funnel, orgs"></a><br><sub>Platform admin: MRR, activation funnel, orgs</sub></td><td width="50%" valign="top"><a href="docs/screenshots/13-email-answers-ready.png"><img src="docs/screenshots/13-email-answers-ready.png" alt=""Answers ready" email (React Email, Mailpit)"></a><br><sub>"Answers ready" email (React Email, Mailpit)</sub></td></tr>
+</table>
 <!-- gallery:screenshots:end -->
 
 ## Architecture
 
 <!-- gallery:architecture:start -->
+Nine draw.io diagrams; source in `docs/diagrams/architecture.drawio`. Click for full size.
+
+<table>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/1-context.png"><img src="docs/diagrams/1-context.png" alt="1. System context"></a><br><sub>1. System context</sub></td><td width="33%" valign="top"><a href="docs/diagrams/2-containers.png"><img src="docs/diagrams/2-containers.png" alt="2. Containers"></a><br><sub>2. Containers</sub></td><td width="33%" valign="top"><a href="docs/diagrams/3-deployment.png"><img src="docs/diagrams/3-deployment.png" alt="3. Deployment (AWS)"></a><br><sub>3. Deployment (AWS)</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/4-data-flow.png"><img src="docs/diagrams/4-data-flow.png" alt="4. Data flow"></a><br><sub>4. Data flow</sub></td><td width="33%" valign="top"><a href="docs/diagrams/5-sequence.png"><img src="docs/diagrams/5-sequence.png" alt="5. Sequence: upgrade and answer"></a><br><sub>5. Sequence: upgrade and answer</sub></td><td width="33%" valign="top"><a href="docs/diagrams/6-use-cases.png"><img src="docs/diagrams/6-use-cases.png" alt="6. Use cases"></a><br><sub>6. Use cases</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/7-modules.png"><img src="docs/diagrams/7-modules.png" alt="7. Modules"></a><br><sub>7. Modules</sub></td><td width="33%" valign="top"><a href="docs/diagrams/8-data-model.png"><img src="docs/diagrams/8-data-model.png" alt="8. ERD"></a><br><sub>8. ERD</sub></td><td width="33%" valign="top"><a href="docs/diagrams/9-state-machines.png"><img src="docs/diagrams/9-state-machines.png" alt="9. State machines"></a><br><sub>9. State machines</sub></td></tr>
+</table>
 <!-- gallery:architecture:end -->
 
 All 9 diagrams are pages of [docs/diagrams/architecture.drawio](docs/diagrams/architecture.drawio). They come from `scripts/generate_diagrams.py`.
@@ -151,6 +169,11 @@ CI (`.github/workflows/ci.yml`):
 ## Decisions
 
 <!-- gallery:decisions:start -->
+- [0001. Better Auth for accounts, organizations and roles](docs/adr/0001-auth-better-auth.md)
+- [0002. Billing: per-seat plans plus a Stripe meter for AI answers](docs/adr/0002-billing-seats-plus-meter.md)
+- [0003. Retrieval: pgvector and Postgres full text in one query](docs/adr/0003-retrieval-pgvector-hybrid.md)
+- [0004. Drafting: evidence first, quotes checked against the passages](docs/adr/0004-grounded-drafting.md)
+- [0005. Runtime: Next.js on ECS, pg-boss jobs, no component cache](docs/adr/0005-runtime-and-jobs.md)
 <!-- gallery:decisions:end -->
 
 ## Limits
