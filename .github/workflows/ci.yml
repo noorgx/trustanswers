@@ -35,7 +35,7 @@ jobs:
         image: axllent/mailpit:v1.27
         ports: ["1026:1025", "8026:8025"]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci
@@ -64,7 +64,7 @@ jobs:
         ports: ["54460:5432"]
         options: --health-cmd "pg_isready -U app" --health-interval 3s --health-retries 20
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci
@@ -76,7 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: docker build --target web -t ta-web . && docker build --target worker -t ta-worker .
       - uses: aquasecurity/trivy-action@0.33.1
         with: { image-ref: ta-web, severity: "CRITICAL,HIGH", ignore-unfixed: true, exit-code: "1" }
@@ -89,7 +89,7 @@ jobs:
     timeout-minutes: 10
     defaults: { run: { working-directory: deploy/terraform } }
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: hashicorp/setup-terraform@v3
         with: { terraform_version: 1.14.0 }
       - run: terraform fmt -check -recursive && terraform init -backend=false && terraform validate
