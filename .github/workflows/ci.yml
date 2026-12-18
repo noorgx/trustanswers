@@ -78,9 +78,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: docker build --target web -t ta-web . && docker build --target worker -t ta-worker .
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@v0.36.0
         with: { image-ref: ta-web, severity: "CRITICAL,HIGH", ignore-unfixed: true, exit-code: "1" }
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@v0.36.0
         with: { image-ref: ta-worker, severity: "CRITICAL,HIGH", ignore-unfixed: true, exit-code: "1" }
 
   terraform:
