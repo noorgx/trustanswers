@@ -31,7 +31,7 @@ services:
     image: ollama/ollama:latest
     profiles: [llm]
     ports: ["11436:11434"]
-    volumes: [ollama:/root/.ollama]
+    volumes: ["${OLLAMA_MODELS:-ollama}:/root/.ollama"]
     deploy:
       resources:
         reservations:
